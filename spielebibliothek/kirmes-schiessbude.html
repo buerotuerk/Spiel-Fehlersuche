@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#211713">
+<title>Kirmes-Schießbude · Türk Spielebibliothek</title>
+<link rel="stylesheet" href="kirmes-bude.css">
+<script src="kirmes-bude.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a href="./">Zur Spielebibliothek</a>
+  <button id="reset" type="button" hidden>Neu starten</button>
+</header>
+<main>
+  <div class="game-head">
+    <h1>Kirmes-Schießbude</h1>
+    <div class="score" aria-label="Spielstand">
+      <div><span>Zeit</span><strong id="time">30 s</strong></div>
+      <div><span>Punkte</span><strong id="points">0</strong></div>
+    </div>
+  </div>
+  <div class="booth">
+    <canvas id="game" width="960" height="640" tabindex="0" aria-label="Kirmes-Schießbude. Mit Maus, Finger oder Pfeiltasten das Fadenkreuz bewegen. Mit Mausklick, Leertaste oder dem Knopf Abdrücken schießen."></canvas>
+    <div class="shade" id="cover">
+      <div class="dialog">
+        <h2 id="round-title">Bereit an der Bude?</h2>
+        <p id="round-text">Triff in 30 Sekunden möglichst viele Blechfiguren.</p>
+        <button id="start" type="button">Runde starten</button>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="fire" type="button" hidden>Abdrücken</button>
+    <p class="help">Maus: zielen und klicken. Handy: Fadenkreuz mit dem Finger setzen oder ziehen, dann auf „Abdrücken“ tippen. Tastatur: Pfeiltasten und Leertaste.</p>
+  </div>
+  <p class="help value">Blechscheibe 10 · Ente 20 · Wildschwein 30 Punkte</p>
+</main>
+</body>
+</html>

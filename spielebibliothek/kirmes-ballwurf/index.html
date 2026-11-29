@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121d32">
+<title>Kirmes-Ballwurf</title>
+<link rel="stylesheet" href="stil.css">
+<script defer src="spiel.js"></script>
+</head>
+<body>
+<main class="game">
+  <nav class="library"><a href="../">Zur Spielebibliothek</a></nav>
+  <header class="heading">
+    <h1>Kirmes-<em>Ballwurf</em></h1>
+    <dl class="scoreboard">
+      <div><dt>Punkte</dt><dd id="score">0</dd></div>
+      <div><dt>Bälle übrig</dt><dd id="left">10</dd></div>
+      <div><dt>Rekord</dt><dd id="best">0</dd></div>
+    </dl>
+  </header>
+
+  <section class="lane" aria-label="Wurfstand">
+    <div class="wall"></div>
+    <div class="floor"></div>
+    <div class="awning"></div>
+    <div class="lights" aria-hidden="true"></div>
+    <div class="targets" role="group" aria-label="Korb auswählen">
+      <button type="button" class="bucket far" style="--x:50%;--y:44%;--color:#b27e2d" data-basket="0" aria-label="Korb mit 50 Punkten" aria-pressed="false"><span>50</span></button>
+      <button type="button" class="bucket middle" style="--x:27%;--y:57%;--color:#258387" data-basket="1" aria-label="Linker Korb mit 30 Punkten" aria-pressed="false"><span>30</span></button>
+      <button type="button" class="bucket middle" style="--x:73%;--y:57%;--color:#258387" data-basket="2" aria-label="Rechter Korb mit 30 Punkten" aria-pressed="false"><span>30</span></button>
+      <button type="button" class="bucket near" style="--x:34%;--y:74%;--color:#af5445" data-basket="3" aria-label="Linker Korb mit 10 Punkten" aria-pressed="true"><span>10</span></button>
+      <button type="button" class="bucket near" style="--x:66%;--y:74%;--color:#af5445" data-basket="4" aria-label="Rechter Korb mit 10 Punkten" aria-pressed="false"><span>10</span></button>
+    </div>
+    <div class="ball" id="ball" aria-hidden="true"></div>
+    <div class="cover" id="cover">
+      <div class="card">
+        <h2 id="round-title">Zehn Bälle. Fünf Körbe.</h2>
+        <p id="round-text">Sammle mit zehn Würfen so viele Punkte wie möglich.</p>
+        <button type="button" id="start" class="action">Runde starten</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="power">
+      <div class="power-label"><span>Kraft</span><span id="target-label">10-Punkte-Korb</span></div>
+      <div class="meter" aria-hidden="true"><div id="zone"></div><div id="needle"></div></div>
+    </div>
+    <button type="button" id="throw" class="action" disabled>Ball werfen</button>
+  </div>
+  <p class="status" id="status" role="status">Wähle einen Korb und wirf, sobald der weiße Zeiger im goldenen Bereich ist.</p>
+  <p class="help">Korb per Klick, Tipp oder mit ← und → wählen. Mit „Ball werfen“ oder der Leertaste werfen.</p>
+</main>
+</body>
+</html>

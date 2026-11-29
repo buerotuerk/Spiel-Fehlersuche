@@ -1,0 +1,133 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #121d32;
+  color: #fff4dd;
+  --gold: #ffc773;
+  --muted: #d5cad0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 0, #2c3451, #121d32 65%); }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid #fff5d4; outline-offset: 5px; }
+[hidden] { display: none !important; }
+.game { width: min(100% - 32px, 940px); margin: auto; padding: 24px 0; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { font-family: Georgia, serif; }
+h1 { font-size: clamp(1.8rem, 4.8vw, 3.5rem); letter-spacing: -.055em; line-height: 1; }
+h1 em { color: var(--gold); font-weight: inherit; }
+.scoreboard { display: flex; gap: clamp(4px, 1.2vw, 12px); font-variant-numeric: tabular-nums; }
+.scoreboard div { min-width: 84px; text-align: center; border: 1px solid #66546a; border-radius: 12px; padding: 7px 9px; background: #23283f; }
+dt { font-size: .875rem; color: var(--muted); white-space: nowrap; }
+dd { color: var(--gold); font-size: 1.45rem; line-height: 1.2; font-weight: 750; }
+.lane {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.91;
+  min-height: 310px;
+  border: 3px solid #866052;
+  border-radius: 18px;
+  background: #513128;
+  box-shadow: 0 14px 45px #05091590, inset 0 0 40px #130d1a;
+}
+.wall, .floor, .awning, .lights { position: absolute; inset: 0; pointer-events: none; }
+.wall {
+  background: radial-gradient(ellipse at 50% 44%, #f3a96965, transparent 62%),
+    repeating-linear-gradient(90deg, #0000 0 8.8%, #2b1627a1 9% 9.3%, #d08b5740 9.4% 9.7%),
+    linear-gradient(#482137, #7d433c 49%, #341f31 65%);
+}
+.floor {
+  top: 37%;
+  clip-path: polygon(15% 0,85% 0,100% 100%,0 100%);
+  background: radial-gradient(ellipse at 50% 25%, #e89f6466, transparent 66%),
+    repeating-linear-gradient(0deg, #0000 0 30px, #1f15254d 31px 33px),
+    linear-gradient(#68412f,#412536);
+  box-shadow: inset 0 11px 20px #211321;
+}
+.awning {
+  height: 12%;
+  background: repeating-linear-gradient(105deg, #b35a49 0 9%, #f1ce96 9% 18%);
+  border-bottom: 3px solid #ffcc8c;
+  box-shadow: 0 13px 20px #1c102ca8, inset 0 -16px 24px #3f16252e;
+}
+.lights {
+  top: 10%;
+  height: 16px;
+  background: radial-gradient(circle, #fff4b8 0 2px, #ffc777 3px, #eda45e70 5px, transparent 8px) center / 7.5% 16px repeat-x;
+  filter: drop-shadow(0 0 5px #ffb875);
+}
+.bucket {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--width); height: var(--height);
+  transform: translate(-50%, -17%);
+  margin: 0;
+  padding: 0 0 2px;
+  border: none; border-radius: 15% 15% 32% 32% / 24% 24% 24% 24%;
+  background: linear-gradient(95deg, #150f2d63, #fff1ba32 38%, #2a103850 88%), var(--color);
+  box-shadow: 0 8px 13px #190f25ae, inset 0 -3px 0 #e9b68550;
+  color: #fff0d5;
+  font-weight: 850;
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  text-shadow: 0 2px 2px #2b1225;
+}
+.bucket:before {
+  content: "";
+  position: absolute;
+  inset: 0 -2% auto;
+  height: 34%;
+  border-radius: 50%;
+  border: 3px solid #ffdb9ba8;
+  background: radial-gradient(ellipse at center bottom,#88594f,#281a2b 75%);
+  box-shadow: 0 2px 4px #472335;
+}
+.bucket span { display: block; padding-top: clamp(12px, 3vw, 23px); }
+.bucket[aria-pressed="true"] { outline: 2px solid #ffdf9f; outline-offset: 4px; }
+.bucket:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+.far { --width: clamp(44px, 8%, 76px); --height: clamp(37px, 12%, 58px); }
+.middle { --width: clamp(50px, 10%, 93px); --height: clamp(43px, 14%, 69px); }
+.near { --width: clamp(58px, 13%, 124px); --height: clamp(48px, 16%, 76px); }
+.ball {
+  position: absolute;
+  left: 50%; top: 92%;
+  width: clamp(25px, 5.5%, 48px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 23%, #fff5bd, #ffc86a 23%, #dd6d37 64%, #632c43 100%);
+  box-shadow: 0 4px 11px #210f27a6;
+  pointer-events: none;
+}
+.cover { position: absolute; inset: 0; display: grid; place-items: center; background: #20182a66; padding: 18px; }
+.card {
+  max-width: 370px; padding: clamp(15px, 3.5vw, 32px); text-align: center;
+  background: #232137f2; border: 1px solid #aa7865; border-radius: 16px; box-shadow: 0 9px 32px #1c102ca8;
+}
+.card h2 { font-size: clamp(1.45rem, 4vw, 2.3rem); line-height: 1.05; }
+.card p { margin: 10px 0 16px; color: var(--muted); }
+.action { border: 1px solid #f7ca8b; border-radius: 10px; min-height: 46px; padding: 8px 20px; background: var(--gold); color: #2a1824; font-weight: 800; }
+.action:hover:not(:disabled) { background: #ffe2a8; }
+.action:disabled, .action[aria-disabled="true"] { opacity: .55; cursor: default; }
+.controls { display: flex; gap: 15px; align-items: end; margin-top: 16px; }
+.power { flex: 1; min-width: 0; }
+.power-label { display: flex; justify-content: space-between; gap: 4px; color: var(--muted); font-size: .875rem; margin-bottom: 4px; }
+.meter { position: relative; height: 20px; border-radius: 5px; background: linear-gradient(90deg, #383e59,#5b4861); border: 1px solid #79627b; }
+#zone, #needle { position: absolute; }
+#zone { inset: 0 auto 0 0; background: #ffc773; border-radius: 3px; }
+#needle { top: -3px; bottom: -3px; width: 4px; background: #fff; border-radius: 3px; transform: translateX(-50%); box-shadow: 0 0 0 1px #242038; }
+.status { margin-top: 13px; font-weight: 700; min-height: 1.5em; }
+.help { margin-top: 6px; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+@media (max-width: 590px) {
+  .game { width: calc(100% - 22px); padding: 15px 0; }
+  .heading { align-items: stretch; flex-direction: column; }
+  .scoreboard div { flex: 1; min-width: 0; }
+  .lane { aspect-ratio: 1.16; }
+  .controls { gap: 9px; }
+  .action { padding-inline: 12px; }
+}
+
+.library { margin-bottom: 12px; font-size: .875rem; }
+.library a { color: var(--gold); }

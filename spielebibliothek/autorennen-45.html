@@ -1,17 +1,93 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07676c"><title>🏎️ Türk-Autorennen – 45 Sekunden</title><meta property="og:title" content="🏎️ Türk-Autorennen – 45 Sekunden"><meta property="og:description" content="Überarbeitetes Rennspiel mit realitätsnahen Fahrzeugen, Straßenoberfläche, Hindernissen und großer Handy-Steuerung."><meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/vorschau-gastspieler.png?v=2"><style>*{box-sizing:border-box}html{touch-action:manipulation}body{margin:0;font:16px/1.45 system-ui,-apple-system,Arial,sans-serif;background:#eff7f5;color:#193e42}header{background:linear-gradient(120deg,#07565b,#0d8d91);padding:16px 13px;color:white;text-align:center}header h1{font-size:clamp(23px,5vw,36px);margin:0 0 5px}main{max-width:760px;margin:12px auto;padding:0 12px 30px}.card{background:white;border:1px solid #cfe2df;border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #163a3710}.badge{display:inline-block;background:#d9f1e8;color:#075b5d;border-radius:30px;font-weight:800;font-size:12px;padding:4px 11px}.notice{background:#fff7de;border:1px solid #dfcf9e;padding:12px;border-radius:11px;margin:12px 0}button{border:0;border-radius:11px;background:#087980;color:white;padding:13px 15px;min-height:50px;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5}.light{background:#e2f1ed;color:#07565b}.buttons{display:flex;gap:12px;flex-wrap:wrap}.buttons button{flex:1}.hidden,[hidden]{display:none!important}.big{font-size:clamp(30px,7vw,50px);font-weight:850;color:#087980}.muted{color:#60787a;font-size:14px}.result{padding:14px;background:#e4f4ee;border-radius:10px;font-weight:750;margin:12px 0}a{color:#087980}h2{font-size:clamp(19px,4vw,27px)}</style></head><body><header><h1>🏎️ Türk-Autorennen – 45 Sekunden</h1><div>Michael Türk · Spielebibliothek</div></header><main><section class="card"><span class="badge">TESTSPIEL · NICHT OFFIZIELL GEWERTET</span><p>Steuere dein Auto über eine moderne Asphalt-Rennstrecke. Weiche Baustellenkegeln und Autos aus und sammle Sterne. <b>45 Sekunden</b> Zeit, drei Leben.</p><div class="notice">Nur zum Ausprobieren für die drei Tester. Es werden keine Spielernamen oder Punkte übertragen.</div></section><section class="card"><div class="buttons" style="align-items:center"><strong id="hud">Zeit: 45 s · Punkte: 0 · Leben: 3</strong><button id="restart" class="light">Neu starten</button></div><div style="max-width:410px;margin:10px auto;position:relative"><canvas id="road" width="360" height="460" style="width:100%;display:block;background:#254443;border-radius:12px;touch-action:none"></canvas><div id="overlay" style="position:absolute;inset:0;background:#092e31dd;color:white;border-radius:12px;display:grid;place-content:center;text-align:center;padding:20px"><h2 style="margin:5px">🏎️ Türk-Rennstrecke</h2><p>45 Sekunden, 3 Leben.<br>Hindernissen ausweichen und Münzen sammeln.</p><button id="start">Rennen starten</button></div></div><div class="buttons" style="max-width:410px;margin:auto"><button id="left" style="min-height:74px;font-size:26px" aria-label="Nach links">◀ LINKS</button><button id="right" style="min-height:74px;font-size:26px" aria-label="Nach rechts">RECHTS ▶</button></div><p class="muted">Auf dem Handy nur die Pfeiltasten benutzen. Am Computer funktionieren auch die Pfeiltasten der Tastatur. Jeder Zusammenstoß kostet ein Leben.</p><div class="result" id="result" hidden></div></section><p class="muted"><a href="./">← Zur gesamten Spielebibliothek</a></p></main><script>(()=>{'use strict';const $=id=>document.getElementById(id),cv=$('road'),c=cv.getContext('2d');const lanes=[76,180,284];let lane=1,visualLane=1,items=[],life=3,score=0,seconds=45,active=false,startAt=0,last=0,spawn=0,raf=0,invuln=0,roadOffset=0,seed=1;const W=360,H=460;const R=(a,b)=>a+Math.random()*(b-a);
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07676c"><title>🏎️ Türk-Autorennen – 45 Sekunden</title><meta property="og:title" content="🏎️ Türk-Autorennen – 45 Sekunden"><meta property="og:description" content="45 Sekunden auf einer in Fotooptik gestalteten Rennstrecke mit großen Steuertasten fürs Handy."><meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/vorschau-gastspieler.png?v=2"><style>*{box-sizing:border-box}html{touch-action:manipulation}body{margin:0;font:16px/1.45 system-ui,-apple-system,Arial,sans-serif;background:#eff7f5;color:#193e42}header{background:linear-gradient(120deg,#07565b,#0d8d91);padding:16px 13px;color:white;text-align:center}header h1{font-size:clamp(23px,5vw,36px);margin:0 0 5px}main{max-width:760px;margin:12px auto;padding:0 12px 30px}.card{background:white;border:1px solid #cfe2df;border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #163a3710}.badge{display:inline-block;background:#d9f1e8;color:#075b5d;border-radius:30px;font-weight:800;font-size:12px;padding:4px 11px}.notice{background:#fff7de;border:1px solid #dfcf9e;padding:12px;border-radius:11px;margin:12px 0}button{border:0;border-radius:11px;background:#087980;color:white;padding:13px 15px;min-height:50px;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5}.light{background:#e2f1ed;color:#07565b}.buttons{display:flex;gap:12px;flex-wrap:wrap}.buttons button{flex:1}.hidden,[hidden]{display:none!important}.big{font-size:clamp(30px,7vw,50px);font-weight:850;color:#087980}.muted{color:#60787a;font-size:14px}.result{padding:14px;background:#e4f4ee;border-radius:10px;font-weight:750;margin:12px 0}a{color:#087980}h2{font-size:clamp(19px,4vw,27px)}</style></head><body><header><h1>🏎️ Türk-Autorennen – 45 Sekunden</h1><div>Michael Türk · Spielebibliothek</div></header><main><section class="card"><span class="badge">TESTSPIEL · NICHT OFFIZIELL GEWERTET</span><p>Steuere dein Auto über eine moderne Asphalt-Rennstrecke. Weiche Baustellenkegeln und Autos aus und sammle Sternmünzen. <b>45 Sekunden</b> Zeit, drei Leben.</p><div class="notice">Nur zum Ausprobieren für die drei Tester. Es werden keine Spielernamen oder Punkte übertragen.</div></section><section class="card"><div class="buttons" style="align-items:center"><strong id="hud">Zeit: 45 s · Punkte: 0 · Leben: 3</strong><button id="restart" class="light">Neu starten</button></div><div style="max-width:410px;margin:10px auto;position:relative;box-shadow:0 8px 20px #13202c35;border-radius:12px"><canvas id="road" width="360" height="460" style="width:100%;display:block;background:#254443;border-radius:12px;touch-action:none"></canvas><div id="overlay" style="position:absolute;inset:0;background:linear-gradient(transparent 6%,#111d21df 36%,#111d21df 67%,transparent 98%);color:white;border-radius:12px;display:grid;place-content:center;text-align:center;padding:20px;text-shadow:0 1px 2px #0e1a21"><h2 style="margin:5px">🏎️ Türk-Rennstrecke</h2><p>45 Sekunden, 3 Leben.<br>Hindernissen ausweichen und Sternmünzen sammeln.</p><button id="start">Rennen starten</button></div></div><div class="buttons" style="max-width:410px;margin:auto"><button id="left" style="min-height:74px;font-size:26px" aria-label="Nach links">◀ LINKS</button><button id="right" style="min-height:74px;font-size:26px" aria-label="Nach rechts">RECHTS ▶</button></div><p class="muted">Auf dem Handy nur die Pfeiltasten benutzen. Am Computer funktionieren auch die Pfeiltasten der Tastatur. Jeder Zusammenstoß kostet ein Leben.</p><div class="result" id="result" hidden></div></section><p class="muted"><a href="./">← Zur gesamten Spielebibliothek</a></p></main><script>(()=>{'use strict';const $=id=>document.getElementById(id),cv=$('road'),c=cv.getContext('2d');const lanes=[76,180,284];let lane=1,visualLane=1,items=[],life=3,score=0,seconds=45,active=false,startAt=0,last=0,spawn=0,raf=0,invuln=0,roadOffset=0,seed=1;const W=360,H=460;const photos = {};
+for (const name of ['asphalt', 'rennwagen-tuerkis', 'rennwagen-rot', 'verkehrskegel', 'renncoin']) {
+  const image = new Image();
+  photos[name] = image;
+  image.onload = () => { if (!active) draw(); };
+  image.src = 'grafik/' + name + '.webp';
+}
 function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 function change(d){if(active)lane=Math.min(2,Math.max(0,lane+d))}
 function roundRect(x,y,w,h,r,fill){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()}
-function car(x,y,paint,small=false){c.save();c.translate(x,y);let scale=small?.79:1;c.scale(scale,scale);c.shadowColor='#081920aa';c.shadowBlur=15;c.shadowOffsetY=9;roundRect(-24,-39,48,82,12,'#071820');c.shadowBlur=0;c.shadowOffsetY=0;c.fillStyle='#101922';for(const sy of [-27,22]){roundRect(-28,sy,7,17,3,'#171a1c');roundRect(21,sy,7,17,3,'#171a1c')}
+function fallbackCar(x,y,paint,small=false){c.save();c.translate(x,y);let scale=small?.79:1;c.scale(scale,scale);c.shadowColor='#081920aa';c.shadowBlur=15;c.shadowOffsetY=9;roundRect(-24,-39,48,82,12,'#071820');c.shadowBlur=0;c.shadowOffsetY=0;c.fillStyle='#101922';for(const sy of [-27,22]){roundRect(-28,sy,7,17,3,'#171a1c');roundRect(21,sy,7,17,3,'#171a1c')}
 const body=c.createLinearGradient(-24,0,24,0);body.addColorStop(0,'#1b313c');body.addColorStop(.14,paint);body.addColorStop(.5,'#d7f0f3');body.addColorStop(.59,paint);body.addColorStop(.89,paint);body.addColorStop(1,'#1c3440');roundRect(-22,-39,44,78,11,body);roundRect(-18,-31,36,22,6,'#1a394f');roundRect(-18,10,36,18,6,'#162b41');const glass=c.createLinearGradient(0,-29,0,28);glass.addColorStop(0,'#82c8e3');glass.addColorStop(.45,'#173750');glass.addColorStop(1,'#0e293a');roundRect(-16,-28,32,14,4,glass);roundRect(-16,13,32,13,3,glass);roundRect(-13,-3,26,10,3,'#27445188');roundRect(-21,-37,11,5,2,'#fff6db');roundRect(10,-37,11,5,2,'#fff6db');roundRect(-20,31,9,6,2,'#cf302b');roundRect(11,31,9,6,2,'#cf302b');c.strokeStyle='#e7ffff88';c.lineWidth=1;c.beginPath();c.moveTo(-14,-33);c.lineTo(-8,-33);c.stroke();c.restore()}
-function cone(x,y){c.save();c.translate(x,y);c.shadowBlur=10;c.shadowColor='#071011cc';c.shadowOffsetY=5;c.fillStyle='#24282b';c.fillRect(-21,18,42,8);c.shadowBlur=0;c.shadowOffsetY=0;const g=c.createLinearGradient(-16,0,16,0);g.addColorStop(0,'#aa351b');g.addColorStop(.5,'#f77c32');g.addColorStop(1,'#8e2c19');c.fillStyle=g;c.beginPath();c.moveTo(0,-24);c.lineTo(17,18);c.lineTo(-17,18);c.closePath();c.fill();c.fillStyle='#f8f2d9';c.beginPath();c.moveTo(-8,-1);c.lineTo(8,-1);c.lineTo(12,9);c.lineTo(-12,9);c.closePath();c.fill();c.restore()}
-function coin(x,y){c.save();c.translate(x,y);c.shadowBlur=9;c.shadowColor='#d6ae3d';let g=c.createRadialGradient(-4,-6,2,0,0,18);g.addColorStop(0,'#fff5b5');g.addColorStop(.4,'#ffcb41');g.addColorStop(1,'#986c11');c.fillStyle=g;c.beginPath();c.arc(0,0,17,0,7);c.fill();c.shadowBlur=0;c.strokeStyle='#ffefb0';c.lineWidth=2;c.beginPath();c.arc(0,0,12,0,7);c.stroke();c.fillStyle='#78520c';c.font='bold 20px system-ui';c.textAlign='center';c.fillText('★',0,7);c.restore()}
-function road(){c.clearRect(0,0,W,H);const turf=c.createLinearGradient(0,0,W,0);turf.addColorStop(0,'#315a40');turf.addColorStop(.5,'#527c43');turf.addColorStop(1,'#294c33');c.fillStyle=turf;c.fillRect(0,0,W,H);
+function fallbackCone(x,y){c.save();c.translate(x,y);c.shadowBlur=10;c.shadowColor='#071011cc';c.shadowOffsetY=5;c.fillStyle='#24282b';c.fillRect(-21,18,42,8);c.shadowBlur=0;c.shadowOffsetY=0;const g=c.createLinearGradient(-16,0,16,0);g.addColorStop(0,'#aa351b');g.addColorStop(.5,'#f77c32');g.addColorStop(1,'#8e2c19');c.fillStyle=g;c.beginPath();c.moveTo(0,-24);c.lineTo(17,18);c.lineTo(-17,18);c.closePath();c.fill();c.fillStyle='#f8f2d9';c.beginPath();c.moveTo(-8,-1);c.lineTo(8,-1);c.lineTo(12,9);c.lineTo(-12,9);c.closePath();c.fill();c.restore()}
+function fallbackCoin(x,y){c.save();c.translate(x,y);c.shadowBlur=9;c.shadowColor='#d6ae3d';let g=c.createRadialGradient(-4,-6,2,0,0,18);g.addColorStop(0,'#fff5b5');g.addColorStop(.4,'#ffcb41');g.addColorStop(1,'#986c11');c.fillStyle=g;c.beginPath();c.arc(0,0,17,0,7);c.fill();c.shadowBlur=0;c.strokeStyle='#ffefb0';c.lineWidth=2;c.beginPath();c.arc(0,0,12,0,7);c.stroke();c.fillStyle='#78520c';c.font='bold 20px system-ui';c.textAlign='center';c.fillText('★',0,7);c.restore()}
+function fallbackRoad(){c.clearRect(0,0,W,H);const turf=c.createLinearGradient(0,0,W,0);turf.addColorStop(0,'#315a40');turf.addColorStop(.5,'#527c43');turf.addColorStop(1,'#294c33');c.fillStyle=turf;c.fillRect(0,0,W,H);
 const a=c.createLinearGradient(24,0,336,0);a.addColorStop(0,'#1c272c');a.addColorStop(.14,'#555f64');a.addColorStop(.5,'#3b454b');a.addColorStop(.86,'#525e63');a.addColorStop(1,'#172227');c.fillStyle=a;c.fillRect(24,0,312,H);
 c.fillStyle='#ffffff10';for(let i=0;i<130;i++){const x=28+((i*97)%300),y=(i*83+Math.floor(roadOffset*.35))%460;c.fillRect(x,y,2,2)}
 for(const side of [27,330]){c.fillStyle='#f6eadb';c.fillRect(side,0,4,H);for(let y=-26+(roadOffset%36);y<H;y+=36){c.fillStyle='#d24931';c.fillRect(side,y,4,18)}}
 c.strokeStyle='#f2e7cb';c.lineWidth=4;c.setLineDash([25,30]);c.lineDashOffset=-roadOffset;for(const x of [128,232]){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}c.setLineDash([]);c.fillStyle='#dfe6dc55';for(let y=-40+roadOffset%90;y<460;y+=90){c.fillRect(15,y,6,17);c.fillRect(339,y,6,17)}}
-function draw(){road();for(const ob of items){const x=lanes[ob.lane];if(ob.type==='coin')coin(x,ob.y);else if(ob.type==='cone')cone(x,ob.y);else car(x,ob.y,'#9b2b26',true)}if(performance.now()>invuln||Math.floor(performance.now()/90)%2)car(lanes[0]+(lanes[2]-lanes[0])*visualLane/2,379,'#0799b6')}
+function drawRoad() {
+  const asphalt = photos.asphalt;
+  if (!asphalt.naturalWidth) {
+    fallbackRoad();
+    return;
+  }
+  // The photo is mirrored vertically at the join, so the track scrolls continuously.
+  const tileHeight = 600;
+  const offset = roadOffset % (tileHeight * 2);
+  for (let i = -2; i <= 0; i++) {
+    const y = offset + i * tileHeight;
+    c.save();
+    c.translate(0, y + (i % 2 ? tileHeight : 0));
+    if (i % 2) c.scale(1, -1);
+    c.drawImage(asphalt, 0, 0, W, tileHeight);
+    c.restore();
+  }
+  const light = c.createLinearGradient(0, 0, 0, H);
+  light.addColorStop(0, '#13242d50');
+  light.addColorStop(.58, '#13242d00');
+  light.addColorStop(1, '#13242d28');
+  c.fillStyle = light;
+  c.fillRect(0, 0, W, H);
+  c.setLineDash([27, 33]);
+  c.lineDashOffset = -roadOffset;
+  for (const x of [128, 232]) {
+    c.strokeStyle = '#eeeae0d4';
+    c.lineWidth = 2.6;
+    c.beginPath();
+    c.moveTo(x, 0);
+    c.lineTo(x, H);
+    c.stroke();
+  }
+  c.setLineDash([]);
+}
+
+function raceObject(name, x, y, maxWidth, maxHeight, rotation = 0) {
+  const image = photos[name];
+  if (!image.naturalWidth) return false;
+  const scale = Math.min(maxWidth / image.naturalWidth, maxHeight / image.naturalHeight);
+  const w = image.naturalWidth * scale;
+  const h = image.naturalHeight * scale;
+  c.save();
+  c.translate(x, y);
+  c.rotate(rotation);
+  c.shadowColor = '#0d161bd0';
+  c.shadowBlur = name === 'renncoin' ? 5 : 9;
+  c.shadowOffsetY = name === 'renncoin' ? 3 : 6;
+  c.drawImage(image, -w / 2, -h / 2, w, h);
+  c.restore();
+  return true;
+}
+
+function draw() {
+  drawRoad();
+  for (const ob of items) {
+    const x = lanes[ob.lane];
+    if (ob.type === 'coin') {
+      if (!raceObject('renncoin', x, ob.y, 34, 34)) fallbackCoin(x, ob.y);
+    } else if (ob.type === 'cone') {
+      if (!raceObject('verkehrskegel', x, ob.y, 44, 47)) fallbackCone(x, ob.y);
+    } else if (!raceObject('rennwagen-rot', x, ob.y, 51, 74)) {
+      fallbackCar(x, ob.y, '#9b2b26', true);
+    }
+  }
+  if (performance.now() > invuln || Math.floor(performance.now() / 90) % 2) {
+    const x = lanes[0] + (lanes[2] - lanes[0]) * visualLane / 2;
+    const tilt = active ? (lane - visualLane) * .16 : 0;
+    if (!raceObject('rennwagen-tuerkis', x, 379, 54, 86, tilt)) fallbackCar(x, 379, '#0799b6');
+  }
+}
 function finish(){active=false;cancelAnimationFrame(raf);$('overlay').style.display='grid';$('overlay').innerHTML='<h2>🏁 Ziel erreicht!</h2><p class="big">'+score+' Punkte</p><p>Weitere Runde mit „Neu starten“.</p>';$('result').hidden=false;$('result').textContent='Test: '+score+' Punkte · Leben: '+life+'. Keine Einsendung.'}
 function tick(now){if(!active)return;const dt=Math.min(.05,(now-last)/1000);last=now;seconds=Math.max(0,45-(now-startAt)/1000);spawn+=dt;roadOffset=(roadOffset+dt*320)%1200;visualLane+=(lane-visualLane)*Math.min(1,dt*13);
 if(spawn>.64){spawn=0;const r=rnd();items.push({lane:Math.floor(rnd()*3),y:-55,type:r<.32?'coin':r<.77?'cone':'traffic',hit:false})}

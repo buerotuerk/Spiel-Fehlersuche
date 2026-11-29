@@ -14,6 +14,98 @@
   },
   "games": [
     {
+      "id": "ac-bowling",
+      "title": "Türk-Bowling – Wurfstärke & Richtung",
+      "category": "geschicklichkeit",
+      "topic": "Bowling · Ziehen · Kraft und Richtung",
+      "url": "bowling.html",
+      "estimatedMinutes": 3,
+      "editorialNote": "Hochauflösende Holzbahn mit sichtbarem Zugweg und Ziellinie. Maus, Touch und Tastatur. Fünf Würfe mit je zehn Pins.",
+      "type": "action",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "status": "unbespielt",
+      "ready": false,
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "überarbeitet – wartet auf Testerbewertung",
+      "visualVersion": 3
+    },
+    {
+      "id": "ac-ski-60",
+      "title": "Türk-Ski-Abfahrt – 60 Sekunden",
+      "type": "action",
+      "topic": "Geschicklichkeit · Ski-Abfahrt",
+      "status": "unbespielt",
+      "ready": true,
+      "estimatedMinutes": 1,
+      "url": "ski-60.html",
+      "reviewStatus": "neu – Testversion",
+      "editorialNote": "60 Sekunden auf einer kurvigen Abfahrt. Normal- und Sporttempo, Sterne, Hindernisse und wechselnde Landschaften.",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "playedHistory": [],
+      "publicationState": "bereit"
+    },
+    {
+      "id": "ac-autorennen-45",
+      "title": "Türk-Autorennen – 45 Sekunden",
+      "type": "action",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "topic": "Geschicklichkeit · Autorennen",
+      "status": "unbespielt",
+      "ready": false,
+      "estimatedMinutes": 1,
+      "url": "autorennen-45.html",
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "überarbeitet – wartet auf Testerbewertung",
+      "editorialNote": "45 Sekunden mit animierten Autos, Asphalttextur, Münzen und Baustellenkegeln. Steuerung über Bildschirmtasten oder Tastatur.",
+      "visualVersion": 2
+    },
+    {
+      "id": "ac-kirmes-schiessbude",
+      "title": "Kirmes-Schießbude",
+      "type": "action",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "topic": "Kirmes · Zielen und Reaktion",
+      "status": "unbespielt",
+      "ready": false,
+      "estimatedMinutes": 1,
+      "url": "kirmes-schiessbude.html",
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "wartet auf Testerbewertung",
+      "editorialNote": "30 Sekunden auf bewegliche Blechfiguren zielen. Maus, Touch oder Tastatur."
+    },
+    {
+      "id": "ac-kirmes-ballwurf",
+      "title": "Kirmes-Ballwurf",
+      "type": "action",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "topic": "Kirmes · Zielen und Timing",
+      "status": "unbespielt",
+      "ready": false,
+      "estimatedMinutes": 1,
+      "url": "kirmes-ballwurf/",
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "wartet auf Testerbewertung",
+      "editorialNote": "Zehn Würfe auf fünf Körbe. Den goldenen Bereich der Kraftanzeige treffen."
+    },
+    {
       "id": "arch-kw47",
       "title": "KW 47 – Montagefehler & Strand-Unterschiede",
       "type": "archiv",
@@ -963,24 +1055,6 @@
       "publicationState": "zurueckgestellt"
     },
     {
-      "id": "ac-ski-60",
-      "title": "Ski-Challenge – 60 Sekunden",
-      "type": "action",
-      "topic": "Geschicklichkeit",
-      "status": "unbespielt",
-      "ready": true,
-      "estimatedMinutes": 1,
-      "url": "ski-60.html",
-      "reviewStatus": "neu – Testversion",
-      "editorialNote": "Eine Minute fahren, Sterne sammeln, Hindernissen ausweichen. Höchste Punktzahl gewinnt; offizielles Einreichen erst mit geschützter Backend-Auswertung.",
-      "category": "geschicklichkeit",
-      "categories": [
-        "geschicklichkeit"
-      ],
-      "playedHistory": [],
-      "publicationState": "bereit"
-    },
-    {
       "id": "fq-mehrfach-8",
       "title": "Heizungswissen – 8 Fragen mit Mehrfachauswahl",
       "type": "action",
@@ -1035,25 +1109,6 @@
       "editorialNote": "Bereits an die Firmengruppe ausgegeben. Einsendeschluss am 29.11.2026 um 17 Uhr; Bekanntgabe um 18 Uhr. Erst nach dokumentierter Durchführung als gespielt kennzeichnen."
     },
     {
-      "id": "ac-autorennen-45",
-      "title": "Türk-Autorennen – 45 Sekunden",
-      "type": "action",
-      "category": "geschicklichkeit",
-      "categories": [
-        "geschicklichkeit"
-      ],
-      "topic": "Geschicklichkeit · Autorennen",
-      "status": "unbespielt",
-      "ready": false,
-      "estimatedMinutes": 1,
-      "url": "autorennen-45.html",
-      "publicationState": "entwurf",
-      "playedHistory": [],
-      "reviewStatus": "überarbeitet – wartet auf Testerbewertung",
-      "editorialNote": "Grafikstand 2: detailliertere Autos mit Fensterreflexen, Schatten, Asphalttextur und Baustellenkegeln. Große Links-/Rechts-Steuerung. Braucht noch Test auf Samsung und iPad.",
-      "visualVersion": 2
-    },
-    {
       "id": "ra-detektiv-3",
       "title": "Türk-Detektiv – Drei knifflige Fälle",
       "type": "action",
@@ -1088,25 +1143,6 @@
       "playedHistory": [],
       "reviewStatus": "neu – wartet auf Testerbewertung",
       "editorialNote": "5 Starts, bei Grün möglichst schnell drücken. Fehlstart 1000 ms, kleinere Durchschnittszeit ist besser. Geräte unterscheiden sich; nur Test."
-    },
-    {
-      "id": "ac-bowling",
-      "title": "Türk-Bowling – Wurfstärke & Richtung",
-      "category": "geschicklichkeit",
-      "topic": "Bowling · Ziehen · Kraft und Richtung",
-      "url": "bowling.html",
-      "estimatedMinutes": 3,
-      "editorialNote": "Hochauflösende Holzbahn mit sichtbarem Zugweg und Ziellinie. Maus, Touch und Tastatur. Fünf Würfe mit je zehn Pins.",
-      "type": "action",
-      "categories": [
-        "geschicklichkeit"
-      ],
-      "status": "unbespielt",
-      "ready": false,
-      "publicationState": "entwurf",
-      "playedHistory": [],
-      "reviewStatus": "überarbeitet – wartet auf Testerbewertung",
-      "visualVersion": 3
     },
     {
       "id": "ac-heisser-draht",
