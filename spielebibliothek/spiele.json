@@ -1087,6 +1087,42 @@
       "playedHistory": [],
       "reviewStatus": "neu – wartet auf Testerbewertung",
       "editorialNote": "5 Starts, bei Grün möglichst schnell drücken. Fehlstart 1000 ms, kleinere Durchschnittszeit ist besser. Geräte unterscheiden sich; nur Test."
+    },
+    {
+      "id": "ac-bowling",
+      "title": "Türk-Bowling – Wurfstärke & Richtung",
+      "category": "geschicklichkeit",
+      "topic": "Bowling · Ziehen · Kraft und Richtung",
+      "url": "bowling.html",
+      "estimatedMinutes": 3,
+      "editorialNote": "Mobile Bowling-Testversion: 5 Würfe auf je 10 Kegel. Kugel rückwärts ziehen für Kraft und seitlich für Richtung; noch vereinfachte Physik, Bewertung durch Tester ausstehend.",
+      "type": "action",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "status": "unbespielt",
+      "ready": false,
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "neu – wartet auf Testerbewertung"
+    },
+    {
+      "id": "ac-heisser-draht",
+      "title": "Türk – Heißer Draht",
+      "category": "geschicklichkeit",
+      "topic": "Heißer Draht · ruhige Hand · Parcours",
+      "url": "heisser-draht.html",
+      "estimatedMinutes": 2,
+      "editorialNote": "Ring per Finger durch Drahtparcours ziehen, Berührungen ergeben akustische Warnung und Fehlerpunkte; 60 Sekunden, 5 Fehler; Bewertung durch Tester ausstehend.",
+      "type": "action",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "status": "unbespielt",
+      "ready": false,
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "neu – wartet auf Testerbewertung"
     }
   ],
   "categories": [
