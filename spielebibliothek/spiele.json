@@ -1096,7 +1096,7 @@
       "topic": "Bowling · Ziehen · Kraft und Richtung",
       "url": "bowling.html",
       "estimatedMinutes": 3,
-      "editorialNote": "Grafikstand 2: realistischere kegelförmige Pins, Holzbahn, Pins kippen animiert und können andere Pins mitreißen. Zugsteuerung bleibt. Keine volle 3D-Physik.",
+      "editorialNote": "Hochauflösende Holzbahn mit sichtbarem Zugweg und Ziellinie. Maus, Touch und Tastatur. Fünf Würfe mit je zehn Pins.",
       "type": "action",
       "categories": [
         "geschicklichkeit"
@@ -1106,7 +1106,7 @@
       "publicationState": "entwurf",
       "playedHistory": [],
       "reviewStatus": "überarbeitet – wartet auf Testerbewertung",
-      "visualVersion": 2
+      "visualVersion": 3
     },
     {
       "id": "ac-heisser-draht",

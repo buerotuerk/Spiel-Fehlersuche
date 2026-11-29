@@ -1,52 +1,47 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#122a35"><title>Türk-Bowling – Fotoversion</title><meta property="og:title" content="🎳 Türk-Bowling – Neue Spielversion"><meta property="og:description" content="Kugel ziehen, Richtung und Kraft einstellen, echte Pins und Kettenreaktion ausprobieren."><meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/bowling-atlas-v5.webp"><style>
-*{box-sizing:border-box}html{touch-action:manipulation}body{margin:0;background:#e8f1ef;color:#14353a;font:16px/1.44 system-ui,-apple-system,Arial,sans-serif}
-header{background:linear-gradient(125deg,#0b3b40,#087b82);color:white;padding:13px 10px;text-align:center}header h1{margin:0;font-size:clamp(23px,5vw,33px)}header small{opacity:.9}
-main{max-width:760px;padding:12px;margin:auto}.panel{background:white;border:1px solid #d5e5e0;border-radius:17px;margin:9px 0;padding:14px;box-shadow:0 3px 15px #082c3013}
-h2{font-size:20px;margin:0 0 7px}.meta{font-size:13px;color:#577578}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-button{border:none;background:#096f75;color:#fff;font:inherit;font-weight:750;border-radius:11px;padding:11px 16px;min-height:45px;cursor:pointer;touch-action:manipulation}button.secondary{color:#0a5d61;background:#e4f2ee}
-#stage{width:min(100%,440px);margin:12px auto;position:relative}canvas{width:100%;height:auto;aspect-ratio:390/660;display:block;border-radius:12px;background:#1a2934;touch-action:none;box-shadow:0 8px 26px #0e222e40}
-#hud{font-weight:750;background:#e7f4ee;padding:10px 12px;border-radius:10px;font-size:14px}#hint{font-weight:650;margin:10px 0 5px;text-align:center}#feedback{background:#f8eed7;padding:11px;border-radius:10px;min-height:44px}
-#power{width:100%;accent-color:#077c77}label{font-weight:700;font-size:14px}a{color:#087980}
-</style></head><body><header><h1>🎳 Türk-Bowling</h1><small>Michael Türk · Neue Testversion · Mobil & Tablet</small></header><main><section class="panel"><div class="controls"><div><h2>Bowlingbahn</h2><div class="meta">5 Würfe · je 10 Pins · max. 50 Punkte</div></div><button id="restart" class="secondary">↻ Neustart</button></div><p>Lege den Finger auf die Kugel, <b>ziehe sie nach unten</b> und auch nach links oder rechts. Je weiter du ziehst, desto kräftiger der Wurf. Beim Loslassen rollt die Kugel in die gewählte Richtung.</p><div id="hud">Wurf 1 von 5 · 0 Punkte</div><div id="stage"><canvas id="lane" width="390" height="660" aria-label="Bowlingbahn. Kugel per Ziehen nach hinten und zur Seite werfen."></canvas></div><div id="hint">Kugel unten berühren und nach hinten ziehen</div><div id="feedback" aria-live="polite">Probiere auch einen ganz seitlichen Wurf: Die Kugel kann an allen Pins vorbeigehen.</div><div class="meta" style="margin-top:11px">🧪 Testspiel: keine Ergebniseinsendung. Fotohintergrund und fotografische Pins/Kugel sind separat animiert. Pins reagieren auf Kugel- und Pin-Kollisionen. Es ist eine mobile Physik-Annäherung, kein vollständiger 3D-Bowling-Simulator.</div></section><p class="meta"><a href="./">← Zur gesamten Spielebibliothek</a></p></main>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id),cv=$('lane'),ctx=cv.getContext('2d'),W=390,H=660;
-let pins=[],ball=null,drag=null,mode='ready',frame=0,score=0,hit=0,last=0,elapsed=0,raf=0,settle=0,releaseAt=0,power=0,side=0,gutter=false;
-const origin={x:195,y:574},MAX=5;
-const cap=(n,a,b)=>Math.max(a,Math.min(b,n));
-const layout=[];for(let row=0;row<4;row++)for(let col=0;col<=row;col++)layout.push({x:195+(col-row/2)*37,y:246-row*33});
-function pinsReset(){pins=layout.map((p,i)=>({...p,id:i,vx:0,vy:0,fallen:false,fallTime:0,angle:0,spin:1,hitBy:0,quiet:0}))}
-function text(s){$('hud').textContent=s}
-function gradient(a,b,colors){const g=ctx.createLinearGradient(a,0,b,0);for(const [v,col] of colors)g.addColorStop(v,col);return g}
-const photo=new Image();let photoReady=false;photo.onload=()=>{photoReady=true;draw()};photo.src='bowling-atlas-v5.webp';
-function drawLane(){const c=ctx;c.clearRect(0,0,W,H);if(photoReady){c.drawImage(photo,0,0,250,422,0,0,W,H)}else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c1c23');g.addColorStop(.2,'#a46b38');g.addColorStop(1,'#e7b77a');c.fillStyle=g;c.fillRect(0,0,W,H)}}
-function drawPin(p,t){const c=ctx,d=t-p.fallTime,tilt=p.fallen?cap(d/420,0,1)*1.3*p.spin:0;
-c.save();c.translate(p.x,p.y);c.rotate(tilt);c.fillStyle='#22222233';c.beginPath();c.ellipse(4,17,14,7,0,0,7);c.fill();
-if(photoReady){
-// The actual photographed pin is cut from the photographic atlas by an editable silhouette mask.
-c.save();c.beginPath();c.ellipse(0,-24,8,11,0,0,7);c.moveTo(-7,-17);c.bezierCurveTo(-8,-11,-6,-3,-12,6);c.bezierCurveTo(-17,25,17,25,12,6);c.bezierCurveTo(6,-3,8,-11,7,-17);c.closePath();c.clip();c.drawImage(photo,6,426,29,60,-15,-35,30,60);c.restore();
-}else{c.fillStyle='#f8fbfc';c.beginPath();c.ellipse(0,0,12,24,0,0,7);c.fill();c.fillStyle='#d72925';c.fillRect(-8,-12,16,5)}
-c.restore()}
-function drawBall(x,y){const c=ctx;c.save();c.shadowBlur=14;c.shadowColor='#080c1199';c.shadowOffsetY=7;c.beginPath();c.arc(x,y,25,0,Math.PI*2);c.clip();if(photoReady){c.drawImage(photo,50,427,60,58,x-26,y-27,52,54)}else{const g=c.createRadialGradient(x-9,y-12,2,x,y,26);g.addColorStop(0,'#e0eafc');g.addColorStop(1,'#071c3c');c.fillStyle=g;c.fillRect(x-27,y-27,54,54)}c.restore()}
-function draw(t=performance.now()){drawLane();pins.slice().sort((a,b)=>a.y-b.y).forEach(p=>drawPin(p,t));if(mode==='ready'&&drag){const end=target();ctx.strokeStyle='#086e7ad9';ctx.lineWidth=3;ctx.setLineDash([7,9]);ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(end,200);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#0c626f';ctx.fillRect(75,623,240,15);ctx.fillStyle='#f2bd47';ctx.fillRect(77,625,236*power,11)}
-if(mode!=='finished'&&ball)drawBall(ball.x,ball.y);else if(mode==='ready')drawBall(origin.x,origin.y);
-ctx.fillStyle='#ffffff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('TÜRK BOWLING',195,36)}
-function target(){return origin.x+side*185}
-function getPoint(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
-function falling(p,vx,vy,t){if(p.fallen)return;p.fallen=true;p.vx=vx;p.vy=vy;p.fallTime=t;p.spin=vx>0?1:-1;hit++}
-function physics(t,dt){if(mode==='rolling'&&ball){const by=ball.y,bx=ball.x;ball.y-=ball.speed*dt;const frac=cap((origin.y-ball.y)/(origin.y-200),0,1.4);ball.x=origin.x+side*185*frac;ball.vx=(ball.x-bx)/Math.max(dt,.001);ball.vy=(ball.y-by)/Math.max(dt,.001);
-if(ball.x<67||ball.x>322){gutter=true;ball=null;mode='settling';settle=t}
-if(ball){for(const p of pins){if(p.fallen)continue;const d=Math.hypot((p.x-ball.x),(p.y-ball.y));if(d<32){const dx=p.x-ball.x;const vx=ball.vx*.48+dx*4;const vy=ball.vy*.42-35;falling(p,vx,vy,t)}}if(ball.y<105){ball=null;mode='settling';settle=t}}}
-for(const p of pins){if(!p.fallen)continue;const dtP=Math.max(0,(t-p.fallTime)/1000);if(dtP>.72)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.965,dt*60);p.vy*=Math.pow(.97,dt*60);
-for(const q of pins){if(q===p||q.fallen)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>0&&d<25){const speed=Math.hypot(p.vx,p.vy);if(speed>55){const nx=dx/d,ny=dy/d;falling(q,p.vx*.58+nx*speed*.27,p.vy*.58+ny*speed*.27,t);p.vx*=.58;p.vy*=.58}}}
-}}
-function finish(){mode='between';score+=hit;const n=hit;$('feedback').textContent=(n===0?'Keine Pins getroffen. ':n===10?'STRIKE! Alle zehn Pins! ':n+' Pins gefallen. ')+(gutter?'Die Kugel war in der Rinne. ':'')+'Gesamt: '+score+' Punkte.';frame++;if(frame>=MAX){mode='finished';text('🏆 Fertig: '+score+' / 50 Punkte');$('hint').textContent='Spiel beendet – Neustart für eine weitere Runde';ball=null}else{mode='ready';resetRound();text('Wurf '+(frame+1)+' von '+MAX+' · '+score+' Punkte');$('hint').textContent='Kugel zurückziehen und Richtung wählen'}draw()}
-function resetRound(){pinsReset();hit=0;gutter=false;power=0;side=0;drag=null;ball=null;elapsed=0}
-function loop(t){const dt=Math.min(.035,(t-last)/1000||.016);last=t;physics(t,dt);draw(t);if(mode==='settling'&&t-settle>850){finish();return}if(mode==='rolling'||mode==='settling')raf=requestAnimationFrame(loop)}
-cv.addEventListener('pointerdown',e=>{if(mode!=='ready')return;const p=getPoint(e);if(Math.hypot(p.x-origin.x,p.y-origin.y)>100)return;e.preventDefault();drag={start:p,end:p};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(!drag||mode!=='ready')return;e.preventDefault();drag.end=getPoint(e);power=cap((drag.end.y-drag.start.y)/165,0,1);side=cap((drag.end.x-drag.start.x)/140,-1.35,1.35);$('hint').textContent='Kraft: '+Math.round(power*100)+' % · Richtung: '+(side<-.1?'links':side>.1?'rechts':'geradeaus');draw()});
-function launch(e){if(!drag||mode!=='ready')return;e.preventDefault();drag=null;if(power<.12){$('hint').textContent='Ziehe etwas weiter nach unten, um zu werfen.';draw();return}ball={x:origin.x,y:origin.y,speed:360+power*540,vx:0,vy:0};mode='rolling';$('hint').textContent='🎳 Die Kugel rollt …';last=performance.now();raf=requestAnimationFrame(loop)}
-cv.addEventListener('pointerup',launch);cv.addEventListener('pointercancel',()=>{drag=null;draw()});
-$('restart').onclick=()=>{cancelAnimationFrame(raf);frame=0;score=0;mode='ready';resetRound();text('Wurf 1 von 5 · 0 Punkte');$('hint').textContent='Kugel unten berühren und nach hinten ziehen';$('feedback').textContent='Ziehe kräftig nach links oder rechts, um gezielt außen vorbeizuwerfen.';draw()};resetRound();draw()
-})();
-</script></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141716">
+<title>Türk-Bowling · Spielebibliothek</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Türk-Bowling">
+<meta property="og:description" content="Zielen, Kraft einstellen und in fünf Würfen möglichst viele Pins abräumen.">
+<link rel="stylesheet" href="bowling/style.css">
+<script defer src="bowling/game.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Zur Spielebibliothek"><span class="mark" aria-hidden="true">●<i></i><b></b><em></em></span> <span>Spielebibliothek</span></a>
+  <button class="reset" id="reset" type="button">Neu starten</button>
+</header>
+<main class="game">
+  <section class="intro">
+    <h1>Türk<br class="desktop"> Bowling<span>.</span></h1>
+    <p>Zieh die Kugel nach unten für mehr Kraft und zur Seite zum Zielen. Lass los, um zu werfen.</p>
+    <details>
+      <summary>Tastatur</summary>
+      <p><kbd>←</kbd> <kbd>→</kbd> zielen<br><kbd>↑</kbd> <kbd>↓</kbd> Wurfstärke<br><kbd>Leertaste</kbd> werfen</p>
+    </details>
+  </section>
+  <div class="lane">
+    <canvas id="lane" width="540" height="800" tabindex="0" aria-label="Bowlingbahn mit zehn Pins. Ziehe die Kugel nach unten und zur Seite, oder nutze die Pfeiltasten und die Leertaste."></canvas>
+  </div>
+  <aside class="score" aria-label="Spielstand">
+    <div class="score-card">
+      <p class="label">Punkte</p>
+      <p class="total"><strong id="total">0</strong><span> / 50</span></p>
+      <div class="rack" id="rack" aria-hidden="true"></div>
+    </div>
+    <div class="throws">
+      <div><span>Wurf</span><strong id="turn">1 / 5</strong></div>
+    </div>
+    <div class="next">
+      <p id="status" role="status">Bereit für den ersten Wurf.</p>
+      <button id="next" type="button" hidden>Neue Runde</button>
+    </div>
+  </aside>
+</main>
+</body>
+</html>
