@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-11-27",
-  "description": "Türk-Freitags-Challenge: öffentliche Inhaltsdaten, keine Teilnehmer oder Ergebnisdaten",
+  "schemaVersion": 2,
+  "updatedAt": "2026-11-29",
+  "description": "Kategorisierter Türk-Spielvorrat mit getrenntem Veröffentlichungsstatus und dokumentierter Spielhistorie. Keine Teilnehmer- oder Gewinnerdaten.",
   "lastPublished": "2026-11-27",
   "defaults": {
     "startWeekday": "Freitag",
@@ -15,11 +15,28 @@
   "games": [
     {
       "id": "arch-kw47",
-      "title": "KW 47 – Freitagsspiel",
+      "title": "KW 47 – Montagefehler & Strand-Unterschiede",
       "type": "archiv",
       "status": "gespielt",
       "url": "../kw47.html",
-      "lastPlayed": "2026-11-20"
+      "lastPlayed": "2026-11-20",
+      "category": "fehlersuche",
+      "categories": [
+        "fehlersuche"
+      ],
+      "publicationState": "gespielt",
+      "playedHistory": [
+        {
+          "week": "2026-W47",
+          "date": "2026-11-20",
+          "round": "Freitagsspiel",
+          "note": "8 Montagefehler und 7 Strand-Unterschiede"
+        }
+      ],
+      "gameParts": [
+        "Montagefehler suchen",
+        "Unterschiede finden"
+      ]
     },
     {
       "id": "arch-kw48",
@@ -27,7 +44,25 @@
       "type": "archiv",
       "status": "gespielt",
       "url": "../kw48.html",
-      "lastPlayed": "2026-11-27"
+      "lastPlayed": "2026-11-27",
+      "category": "memory",
+      "categories": [
+        "memory",
+        "quiz"
+      ],
+      "publicationState": "gespielt",
+      "playedHistory": [
+        {
+          "week": "2026-W48",
+          "date": "2026-11-27",
+          "round": "Freitagsspiel",
+          "note": "Werkzeug-Memory und Kugelschätzen"
+        }
+      ],
+      "gameParts": [
+        "Werkzeug-Memory",
+        "Kugelschätzen"
+      ]
     },
     {
       "id": "fq-heizbasis",
@@ -99,7 +134,13 @@
         "reviewedOn": "2026-11-27"
       },
       "reviewStatus": "getestet – 5/5",
-      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten."
+      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
     },
     {
       "id": "fq-sanitaer",
@@ -163,7 +204,13 @@
       "estimatedMinutes": 3,
       "questionCount": 5,
       "reviewStatus": "getestet – positiv",
-      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten."
+      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
     },
     {
       "id": "fq-werkzeuge",
@@ -227,7 +274,13 @@
       "estimatedMinutes": 3,
       "questionCount": 5,
       "reviewStatus": "getestet – positiv",
-      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten."
+      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
     },
     {
       "id": "fq-waermepumpe",
@@ -291,7 +344,13 @@
       "estimatedMinutes": 3,
       "questionCount": 5,
       "reviewStatus": "getestet – positiv",
-      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten."
+      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
     },
     {
       "id": "fq-umwelt",
@@ -355,7 +414,13 @@
       "estimatedMinutes": 3,
       "questionCount": 5,
       "reviewStatus": "getestet – positiv",
-      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten."
+      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
     },
     {
       "id": "fq-kundendienst",
@@ -419,7 +484,13 @@
       "estimatedMinutes": 3,
       "questionCount": 5,
       "reviewStatus": "getestet – positiv",
-      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten."
+      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
     },
     {
       "id": "fq-sicherheit",
@@ -483,7 +554,13 @@
       "estimatedMinutes": 3,
       "questionCount": 5,
       "reviewStatus": "getestet – positiv",
-      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten."
+      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
     },
     {
       "id": "fq-knobeln",
@@ -547,7 +624,13 @@
       "estimatedMinutes": 3,
       "questionCount": 5,
       "reviewStatus": "getestet – positiv",
-      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten."
+      "editorialNote": "Fragen gefallen, Schwierigkeitsgrad geeignet für Helfer bis Geselle. Beibehalten.",
+      "category": "quiz",
+      "categories": [
+        "quiz"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
     },
     {
       "id": "gl-kekse",
@@ -583,7 +666,13 @@
       "ready": true,
       "estimatedMinutes": 2,
       "reviewStatus": "behalten",
-      "editorialNote": "Höchste Punktzahl gewinnt; ein Versuch je Wochenrunde."
+      "editorialNote": "Höchste Punktzahl gewinnt; ein Versuch je Wochenrunde.",
+      "category": "glueck",
+      "categories": [
+        "glueck"
+      ],
+      "playedHistory": [],
+      "publicationState": "bereit"
     },
     {
       "id": "gl-werkzeug",
@@ -615,7 +704,13 @@
       "ready": false,
       "estimatedMinutes": 2,
       "reviewStatus": "zurückgestellt",
-      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen."
+      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen.",
+      "category": "glueck",
+      "categories": [
+        "glueck"
+      ],
+      "playedHistory": [],
+      "publicationState": "zurueckgestellt"
     },
     {
       "id": "gl-rohre",
@@ -651,7 +746,13 @@
       "ready": false,
       "estimatedMinutes": 2,
       "reviewStatus": "zurückgestellt",
-      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen."
+      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen.",
+      "category": "glueck",
+      "categories": [
+        "glueck"
+      ],
+      "playedHistory": [],
+      "publicationState": "zurueckgestellt"
     },
     {
       "id": "gl-ventile",
@@ -685,7 +786,13 @@
       "ready": false,
       "estimatedMinutes": 2,
       "reviewStatus": "zurückgestellt",
-      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen."
+      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen.",
+      "category": "glueck",
+      "categories": [
+        "glueck"
+      ],
+      "playedHistory": [],
+      "publicationState": "zurueckgestellt"
     },
     {
       "id": "gl-sterne",
@@ -725,7 +832,13 @@
       "ready": true,
       "estimatedMinutes": 2,
       "reviewStatus": "behalten",
-      "editorialNote": "Höchste Punktzahl gewinnt; ein Versuch je Wochenrunde."
+      "editorialNote": "Höchste Punktzahl gewinnt; ein Versuch je Wochenrunde.",
+      "category": "glueck",
+      "categories": [
+        "glueck"
+      ],
+      "playedHistory": [],
+      "publicationState": "bereit"
     },
     {
       "id": "gl-pumpen",
@@ -757,7 +870,13 @@
       "ready": false,
       "estimatedMinutes": 2,
       "reviewStatus": "zurückgestellt",
-      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen."
+      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen.",
+      "category": "glueck",
+      "categories": [
+        "glueck"
+      ],
+      "playedHistory": [],
+      "publicationState": "zurueckgestellt"
     },
     {
       "id": "gl-schrauben",
@@ -793,7 +912,13 @@
       "ready": false,
       "estimatedMinutes": 2,
       "reviewStatus": "zurückgestellt",
-      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen."
+      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen.",
+      "category": "glueck",
+      "categories": [
+        "glueck"
+      ],
+      "playedHistory": [],
+      "publicationState": "zurueckgestellt"
     },
     {
       "id": "gl-geschenke",
@@ -829,7 +954,13 @@
       "ready": false,
       "estimatedMinutes": 2,
       "reviewStatus": "zurückgestellt",
-      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen."
+      "editorialNote": "Ähnelt anderen Aufdeckspielen; vorerst nicht für neue Runden auswählen.",
+      "category": "glueck",
+      "categories": [
+        "glueck"
+      ],
+      "playedHistory": [],
+      "publicationState": "zurueckgestellt"
     },
     {
       "id": "ac-ski-60",
@@ -841,7 +972,13 @@
       "estimatedMinutes": 1,
       "url": "ski-60.html",
       "reviewStatus": "neu – Testversion",
-      "editorialNote": "Eine Minute fahren, Sterne sammeln, Hindernissen ausweichen. Höchste Punktzahl gewinnt; offizielles Einreichen erst mit geschützter Backend-Auswertung."
+      "editorialNote": "Eine Minute fahren, Sterne sammeln, Hindernissen ausweichen. Höchste Punktzahl gewinnt; offizielles Einreichen erst mit geschützter Backend-Auswertung.",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "playedHistory": [],
+      "publicationState": "bereit"
     },
     {
       "id": "fq-mehrfach-8",
@@ -853,7 +990,13 @@
       "estimatedMinutes": 6,
       "url": "../quizlabor-8-mehrfach.html",
       "reviewStatus": "zurückgestellt",
-      "editorialNote": "Zu anspruchsvoll für den freiwilligen Kurzcheck; im Quizlabor weiterhin als ältere Testversion verfügbar."
+      "editorialNote": "Zu anspruchsvoll für den freiwilligen Kurzcheck; im Quizlabor weiterhin als ältere Testversion verfügbar.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "zurueckgestellt"
     },
     {
       "id": "fq-wissenscheck-5",
@@ -865,7 +1008,132 @@
       "estimatedMinutes": 3,
       "url": "../wissenscheck-5-test.html",
       "reviewStatus": "neu – Testversion",
-      "editorialNote": "Freiwilliger Zusatz nach dem wöchentlichen Spiel: fünf einfache Fragen mit sechs Auswahlmöglichkeiten, teils eine und teils zwei richtige Antworten. Ohne WhatsApp-Einsendung oder offizielle Wertung."
+      "editorialNote": "Freiwilliger Zusatz nach dem wöchentlichen Spiel: fünf einfache Fragen mit sechs Auswahlmöglichkeiten, teils eine und teils zwei richtige Antworten. Ohne WhatsApp-Einsendung oder offizielle Wertung. Freiwilliger Zusatz nach dem wöchentlichen Spiel, nicht als offizieller Wettbewerb.",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "playedHistory": [],
+      "publicationState": "getestet"
+    },
+    {
+      "id": "sonntag-bonus-2026-11-29",
+      "title": "Sonntags-Bonusspiel – Heizungswissen",
+      "type": "fachquiz",
+      "category": "fachwissen",
+      "categories": [
+        "fachwissen"
+      ],
+      "status": "veröffentlicht",
+      "publicationState": "veroeffentlicht",
+      "ready": false,
+      "url": "../bonusquiz-heizung.html",
+      "scheduledWeek": "2026-W48",
+      "publicationDate": "2026-11-29",
+      "playedHistory": [],
+      "reviewStatus": "live – Runde noch nicht abgeschlossen",
+      "editorialNote": "Bereits an die Firmengruppe ausgegeben. Einsendeschluss am 29.11.2026 um 17 Uhr; Bekanntgabe um 18 Uhr. Erst nach dokumentierter Durchführung als gespielt kennzeichnen."
+    }
+  ],
+  "categories": [
+    {
+      "id": "geschicklichkeit",
+      "name": "Geschicklichkeitsspiele",
+      "icon": "⛷️",
+      "description": "Reaktion, Steuerung und Geschick – z. B. Ski-Challenge"
+    },
+    {
+      "id": "quiz",
+      "name": "Quiz- und Rätselspiele",
+      "icon": "🧩",
+      "description": "Allgemeine Quizfragen, Schätzaufgaben und Knobeleien"
+    },
+    {
+      "id": "fehlersuche",
+      "name": "Finde-den-Fehler",
+      "icon": "🔎",
+      "description": "Fehler in Bildern entdecken und Unterschiede finden"
+    },
+    {
+      "id": "fachwissen",
+      "name": "Fachfragen & Wissenscheck",
+      "icon": "🔧",
+      "description": "Sanitär, Heizung, Wärmepumpe, Werkzeuge und Sicherheit"
+    },
+    {
+      "id": "memory",
+      "name": "Memory & Merkspiele",
+      "icon": "🧠",
+      "description": "Gegenstände und Bildpaare merken und wiederfinden"
+    },
+    {
+      "id": "glueck",
+      "name": "Glücks- und Aufdeckspiele",
+      "icon": "🍀",
+      "description": "Kekse, Sterne, Klappen und Zufallsfunde"
+    },
+    {
+      "id": "sonstige",
+      "name": "Weitere Spielideen",
+      "icon": "🎮",
+      "description": "Ideen, die sich keiner der bisherigen Spielarten zuordnen lassen"
+    }
+  ],
+  "publicationStates": {
+    "entwurf": "Entwurf",
+    "getestet": "Getestet",
+    "bereit": "Spielbereit",
+    "veroeffentlicht": "Veröffentlicht",
+    "gespielt": "Gespielt",
+    "zurueckgestellt": "Zurückgestellt"
+  },
+  "historyPolicy": "Ein Spiel gilt erst als gespielt, wenn eine konkrete Runde mit Datum im Spielverlauf dokumentiert ist. Tests und bereitgestellte Links gelten nicht automatisch als gespielt. Veröffentlichung und Abschluss werden getrennt geführt.",
+  "playHistory": [
+    {
+      "id": "2026-W47-freitag",
+      "date": "2026-11-20",
+      "week": "2026-W47",
+      "gameId": "arch-kw47",
+      "title": "Freitagsspiel KW 47",
+      "categoryIds": [
+        "fehlersuche"
+      ],
+      "components": [
+        "8 Montagefehler finden",
+        "7 Strand-Unterschiede finden"
+      ],
+      "state": "gespielt"
+    },
+    {
+      "id": "2026-W48-freitag",
+      "date": "2026-11-27",
+      "week": "2026-W48",
+      "gameId": "arch-kw48",
+      "title": "Freitagsspiel KW 48",
+      "categoryIds": [
+        "memory",
+        "quiz"
+      ],
+      "components": [
+        "Werkzeug-Memory",
+        "Kugelschätzen"
+      ],
+      "state": "gespielt"
+    },
+    {
+      "id": "2026-W48-sonntag-bonus",
+      "date": "2026-11-29",
+      "week": "2026-W48",
+      "gameId": "sonntag-bonus-2026-11-29",
+      "title": "Sonntags-Bonusspiel – Heizungswissen",
+      "categoryIds": [
+        "fachwissen"
+      ],
+      "components": [
+        "5 Heizungsfragen"
+      ],
+      "state": "veroeffentlicht",
+      "note": "Noch nicht als abgeschlossen dokumentiert"
     }
   ]
 }
