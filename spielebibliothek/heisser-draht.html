@@ -3,7 +3,7 @@ let mode='ready',index=0,ring={...pts[0]},handle={x:pts[0].x+38,y:pts[0].y+70},f
 const offset={x:38,y:70},R=25;
 function loc(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*540/r.height}}
 function vibrate(){try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}}
-function beep(){if(muted)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=audio||new A();if(audio.state==='suspended')audio.resume();const osc=audio.createOscillator(),gain=audio.createGain();osc.type='square';osc.frequency.value=370;gain.gain.setValueAtTime(.055,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.14);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.15)}catch(e){}}
+function beep(){if(muted)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=audio||new A();if(audio.state==='suspended')audio.resume();const osc=audio.createOscillator(),gain=audio.createGain();osc.type='square';osc.frequency.value=680;gain.gain.setValueAtTime(.25,audio.currentTime);gain.gain.setValueAtTime(.25,audio.currentTime+.18);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.42);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.43)}catch(e){}}
 function distance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/len));return{d:Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t),t}}
 function draw(){const wood=c.createLinearGradient(0,0,360,0);wood.addColorStop(0,'#7f5a3f');wood.addColorStop(.22,'#bb8d63');wood.addColorStop(.55,'#8e6246');wood.addColorStop(1,'#62432f');c.fillStyle=wood;c.fillRect(0,0,360,540);
 for(let i=0;i<15;i++){c.strokeStyle=i%2?'#ffffff0d':'#1f130d16';c.lineWidth=1;c.beginPath();c.moveTo(i*25,0);c.lineTo(i*25-12,540);c.stroke()}
@@ -16,13 +16,13 @@ c.save();c.shadowColor='#17262899';c.shadowBlur=10;c.shadowOffsetY=5;c.strokeSty
 c.lineWidth=9;c.lineCap='round';c.strokeStyle='#c0d0d5';c.beginPath();c.moveTo(ring.x+17,ring.y+18);c.lineTo(handle.x-5,handle.y-15);c.stroke();c.strokeStyle='#ffffffad';c.lineWidth=2;c.stroke();
 c.translate(handle.x,handle.y);c.rotate(-.16);const grip=c.createLinearGradient(-14,0,14,0);grip.addColorStop(0,'#0d191a');grip.addColorStop(.45,'#4e6467');grip.addColorStop(1,'#111819');c.fillStyle=grip;c.beginPath();c.roundRect(-15,-19,30,51,9);c.fill();for(let i=0;i<4;i++){c.strokeStyle='#81999e';c.beginPath();c.moveTo(-10,i*8-9);c.lineTo(10,i*8-9);c.stroke()}c.restore();
 if(mode==='ready'){c.fillStyle='#fff3c9';c.font='bold 13px system-ui';c.fillText('Finger auf den Griff',120,515)}}
-function hud(){const time=mode==='drag'?Math.max(0,60-(performance.now()-startTime)/1000):60;$('status').textContent='Berührungen: '+faults+' / 5 · Zeit: '+time.toFixed(1)+' s';if(mode==='ready')$('status').textContent='Den Griff unterhalb des Rings berühren und vorsichtig ziehen'}
+function hud(){const time=mode==='drag'?Math.max(0,60-(performance.now()-startTime)/1000):60;$('status').textContent='🔔 Berührungen: '+faults+' / 5 · Zeit: '+time.toFixed(1)+' s';if(mode==='ready')$('status').textContent='Den Griff unterhalb des Rings berühren und vorsichtig ziehen'}
 function end(success){mode='done';cancelAnimationFrame(raf);const t=((performance.now()-startTime)/1000).toFixed(1);$('status').textContent=success?'🏁 Geschafft! '+faults+' Berührungen · '+t+' s':'Versuch beendet · '+faults+' Berührungen · '+t+' s. Erneut versuchen!';draw()}
 function tick(){if(mode!=='drag')return;hud();if(performance.now()-startTime>60000){end(false);return}raf=requestAnimationFrame(tick)}
 function reset(){cancelAnimationFrame(raf);mode='ready';index=0;faults=0;ring={...pts[0]};handle={x:ring.x+offset.x,y:ring.y+offset.y};lastFault=0;contact=false;warning=0;hud();draw()}
 function move(e){if(mode!=='drag')return;e.preventDefault();const p=loc(e);handle={x:p.x,y:p.y};ring={x:p.x-offset.x,y:p.y-offset.y};let best=null;for(let i=Math.max(0,index-1);i<Math.min(pts.length-1,index+3);i++){const z=distance(ring,pts[i],pts[i+1]);if(!best||z.d<best.d)best={...z,i}}
 if(best){// Wire stays INSIDE the center of the hoop; touching its inner edge triggers the fault.
-const touching=best.d>R-7;const now=performance.now();if(touching&&!contact&&now-lastFault>400){faults++;lastFault=now;warning=now+230;vibrate();beep();if(faults>=5){end(false);return}}contact=touching;
+const touching=best.d>R-7;const now=performance.now();if(touching&&!contact&&now-lastFault>400){faults++;lastFault=now;warning=now+600;vibrate();beep();$('status').textContent='🔴 KONTAKT! '+faults+' / 5 Fehler';if(faults>=5){end(false);return}}contact=touching;
 if(best.i>index&&best.d<32)index=best.i;
 if(index>=pts.length-2&&Math.hypot(ring.x-pts.at(-1).x,ring.y-pts.at(-1).y)<33){end(true);return}}
 draw()}
