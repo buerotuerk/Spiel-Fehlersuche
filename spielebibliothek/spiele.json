@@ -849,11 +849,23 @@
       "type": "action",
       "topic": "Heizung · Mehrfachauswahl",
       "status": "unbespielt",
-      "ready": true,
+      "ready": false,
       "estimatedMinutes": 6,
       "url": "../quizlabor-8-mehrfach.html",
+      "reviewStatus": "zurückgestellt",
+      "editorialNote": "Zu anspruchsvoll für den freiwilligen Kurzcheck; im Quizlabor weiterhin als ältere Testversion verfügbar."
+    },
+    {
+      "id": "fq-wissenscheck-5",
+      "title": "Wissenscheck – 5 kurze Heizungsfragen",
+      "type": "action",
+      "topic": "Heizung · freiwilliger Wissenscheck",
+      "status": "unbespielt",
+      "ready": true,
+      "estimatedMinutes": 3,
+      "url": "../wissenscheck-5-test.html",
       "reviewStatus": "neu – Testversion",
-      "editorialNote": "Acht Fragen, je sechs Antwortmöglichkeiten und 1 bis 3 richtige Antworten. Volle 10 Punkte nur bei exakter Auswahl, keine echten Einsendungen."
+      "editorialNote": "Freiwilliger Zusatz nach dem wöchentlichen Spiel: fünf einfache Fragen mit sechs Auswahlmöglichkeiten, teils eine und teils zwei richtige Antworten. Ohne WhatsApp-Einsendung oder offizielle Wertung."
     }
   ]
 }
