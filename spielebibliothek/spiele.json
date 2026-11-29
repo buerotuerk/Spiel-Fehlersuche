@@ -1033,6 +1033,60 @@
       "playedHistory": [],
       "reviewStatus": "live – Runde noch nicht abgeschlossen",
       "editorialNote": "Bereits an die Firmengruppe ausgegeben. Einsendeschluss am 29.11.2026 um 17 Uhr; Bekanntgabe um 18 Uhr. Erst nach dokumentierter Durchführung als gespielt kennzeichnen."
+    },
+    {
+      "id": "ac-autorennen-45",
+      "title": "Türk-Autorennen – 45 Sekunden",
+      "type": "action",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "topic": "Geschicklichkeit · Autorennen",
+      "status": "unbespielt",
+      "ready": true,
+      "estimatedMinutes": 1,
+      "url": "autorennen-45.html",
+      "publicationState": "getestet",
+      "playedHistory": [],
+      "reviewStatus": "neu – Testversion",
+      "editorialNote": "45 Sekunden, 3 Fahrspuren, 3 Leben, Münzen sammeln und Hindernissen ausweichen. Handy-Pfeiltasten oder Tastatur. Nur Test."
+    },
+    {
+      "id": "ra-detektiv-3",
+      "title": "Türk-Detektiv – Drei knifflige Fälle",
+      "type": "action",
+      "category": "quiz",
+      "categories": [
+        "quiz"
+      ],
+      "topic": "Kombinieren · Detektiv-Rätsel",
+      "status": "unbespielt",
+      "ready": true,
+      "estimatedMinutes": 4,
+      "url": "detektiv-3.html",
+      "publicationState": "getestet",
+      "playedHistory": [],
+      "reviewStatus": "neu – Testversion",
+      "editorialNote": "Drei kurze Fälle mit nachvollziehbarer eindeutiger Lösung. Neue Version der früher missglückten Detektiv-Idee."
+    },
+    {
+      "id": "ac-ampel-reaktion",
+      "title": "Türk-Ampel-Challenge – Reaktionstest",
+      "type": "action",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "topic": "Geschicklichkeit · Reaktion",
+      "status": "unbespielt",
+      "ready": true,
+      "estimatedMinutes": 2,
+      "url": "ampel-reaktion.html",
+      "publicationState": "getestet",
+      "playedHistory": [],
+      "reviewStatus": "neu – Testversion",
+      "editorialNote": "5 Starts, bei Grün möglichst schnell drücken. Fehlstart 1000 ms, kleinere Durchschnittszeit ist besser. Geräte unterscheiden sich; nur Test."
     }
   ],
   "categories": [
