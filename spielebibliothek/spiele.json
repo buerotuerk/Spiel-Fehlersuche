@@ -842,6 +842,18 @@
       "url": "ski-60.html",
       "reviewStatus": "neu – Testversion",
       "editorialNote": "Eine Minute fahren, Sterne sammeln, Hindernissen ausweichen. Höchste Punktzahl gewinnt; offizielles Einreichen erst mit geschützter Backend-Auswertung."
+    },
+    {
+      "id": "fq-mehrfach-8",
+      "title": "Heizungswissen – 8 Fragen mit Mehrfachauswahl",
+      "type": "action",
+      "topic": "Heizung · Mehrfachauswahl",
+      "status": "unbespielt",
+      "ready": true,
+      "estimatedMinutes": 6,
+      "url": "../quizlabor-8-mehrfach.html",
+      "reviewStatus": "neu – Testversion",
+      "editorialNote": "Acht Fragen, je sechs Antwortmöglichkeiten und 1 bis 3 richtige Antworten. Volle 10 Punkte nur bei exakter Auswahl, keine echten Einsendungen."
     }
   ]
 }
