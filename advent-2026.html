@@ -5,7 +5,7 @@
 <meta property="og:title" content="🕯️ Einen schönen 1. Advent – Firma Türk">
 <meta property="og:description" content="Ein kleiner Adventsgruß für unser Team: eine Kerze anzünden und auf Wunsch freiwillig bei einer Überraschungsverlosung mitmachen.">
 <meta property="og:url" content="https://buerotuerk.github.io/Spiel-Fehlersuche/advent-2026.html">
-<meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/vorschau-bonusquiz.png?v=2">
+<meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/advent-vorschau.svg">
 <style>
 *{box-sizing:border-box}html{touch-action:manipulation}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#34524a,#102a2a 64%,#07191d);color:#fff7e8;font:16px/1.5 system-ui,-apple-system,Arial,sans-serif}
 main{width:min(640px,100%);margin:0 auto;padding:18px 14px 40px;text-align:center}
@@ -68,7 +68,7 @@ function active(){return Date.now()<deadline}
 function update(){if(!active()){$('joinBtn').disabled=true;$('joinBtn').textContent='Teilnahmefrist beendet';$('send').disabled=true;$('copy').disabled=true;$('status').textContent='Die Anmeldung ist geschlossen. Morgen früh wird ausgelost.'}}
 $('light').onclick=()=>{$('c1').classList.add('lit');$('light').textContent='🕯️ Die erste Kerze brennt';$('light').disabled=true;$('candleMsg').hidden=false};
 $('joinBtn').onclick=()=>{if(!active()){update();return}$('formBox').hidden=false;$('name').focus()};
-function message(){return '🕯️ 1. ADVENT – TÜRK-TEAM\\nIch möchte freiwillig bei der kleinen Adventsverlosung teilnehmen.\\nVorname: '+$('name').value.trim().replace(/\\s+/g,' ')+'\\nRunde: Sonntag, 29.11.2026\\nKeine Fachfragen, kein Einsatz. Eine Teilnahme pro Person.'}
+function message(){return '🕯️ 1. ADVENT – TÜRK-TEAM\nIch möchte freiwillig bei der kleinen Adventsverlosung teilnehmen.\nVorname: '+$('name').value.trim().replace(/\s+/g,' ')+'\nRunde: Sonntag, 29.11.2026\nKeine Fachfragen, kein Einsatz. Eine Teilnahme pro Person.'}
 function check(){if(!active()){update();return false}if(!$('name').value.trim()){alert('Bitte deinen Vornamen eintragen.');$('name').focus();return false}return true}
 $('send').onclick=()=>{if(!check())return;location.href='https://wa.me/491724074098?text='+encodeURIComponent(message())};
 $('copy').onclick=async()=>{if(!check())return;try{await navigator.clipboard.writeText(message());$('copy').textContent='✓ Kopiert – privat in WhatsApp einfügen'}catch(e){prompt('Nachricht kopieren:',message())}};
