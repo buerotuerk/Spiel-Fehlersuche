@@ -1044,12 +1044,12 @@
       ],
       "topic": "Geschicklichkeit · Autorennen",
       "status": "unbespielt",
-      "ready": true,
+      "ready": false,
       "estimatedMinutes": 1,
       "url": "autorennen-45.html",
-      "publicationState": "getestet",
+      "publicationState": "entwurf",
       "playedHistory": [],
-      "reviewStatus": "neu – Testversion",
+      "reviewStatus": "neu – wartet auf Testerbewertung",
       "editorialNote": "45 Sekunden, 3 Fahrspuren, 3 Leben, Münzen sammeln und Hindernissen ausweichen. Handy-Pfeiltasten oder Tastatur. Nur Test."
     },
     {
@@ -1062,12 +1062,12 @@
       ],
       "topic": "Kombinieren · Detektiv-Rätsel",
       "status": "unbespielt",
-      "ready": true,
+      "ready": false,
       "estimatedMinutes": 4,
       "url": "detektiv-3.html",
-      "publicationState": "getestet",
+      "publicationState": "entwurf",
       "playedHistory": [],
-      "reviewStatus": "neu – Testversion",
+      "reviewStatus": "neu – wartet auf Testerbewertung",
       "editorialNote": "Drei kurze Fälle mit nachvollziehbarer eindeutiger Lösung. Neue Version der früher missglückten Detektiv-Idee."
     },
     {
@@ -1080,12 +1080,12 @@
       ],
       "topic": "Geschicklichkeit · Reaktion",
       "status": "unbespielt",
-      "ready": true,
+      "ready": false,
       "estimatedMinutes": 2,
       "url": "ampel-reaktion.html",
-      "publicationState": "getestet",
+      "publicationState": "entwurf",
       "playedHistory": [],
-      "reviewStatus": "neu – Testversion",
+      "reviewStatus": "neu – wartet auf Testerbewertung",
       "editorialNote": "5 Starts, bei Grün möglichst schnell drücken. Fehlstart 1000 ms, kleinere Durchschnittszeit ist besser. Geräte unterscheiden sich; nur Test."
     }
   ],
