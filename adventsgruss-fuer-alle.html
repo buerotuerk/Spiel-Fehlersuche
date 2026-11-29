@@ -37,7 +37,7 @@ label{text-align:left;display:block;font-weight:650}
 .small{font-size:13px;color:#c5d3cb}#status{color:#ffe0a2;font-weight:750;min-height:24px}
 #formBox[hidden],#candleMsg[hidden]{display:none}
 footer{color:#c7d7d1;font-size:12px}
-.musiclink{display:inline-block;background:linear-gradient(130deg,#f6e2ae,#c79c4d);color:#243528;text-decoration:none;font-weight:800;border-radius:12px;padding:13px 20px;margin-top:8px}.box{max-width:570px;margin:17px auto}</style></head>
+.box{max-width:570px;margin:17px auto}</style></head>
 <body><main>
 <p style="color:#e8c98c;margin:0;font-size:13px;letter-spacing:2px;font-weight:800">SONNTAG · 29. NOVEMBER 2026</p>
 <h1>Einen schönen<br>1. Advent! 🕯️</h1>
@@ -45,5 +45,45 @@ footer{color:#c7d7d1;font-size:12px}
 <div class="candleboard">
 <div class="candles"><div class="candle" id="c1"><div class="wick"></div><div class="flame"></div></div><div class="candle"><div class="wick"></div></div><div class="candle"><div class="wick"></div></div><div class="candle"><div class="wick"></div></div></div><div class="green"></div></div>
 <button id="light">🕯️ Erste Adventskerze anzünden</button><p id="candleMsg" hidden>✨ Die erste Kerze brennt. Hab einen schönen Advent!</p>
-<div class="box"><h2 style="margin:0 0 8px;font-size:25px;font-family:Georgia,serif">🎶 Ein Weihnachtshit für dich</h2><p>Etwas anderes als „Last Christmas“: <b>Olivia Rodrigo – Take Me Home (4 Christmas)</b>, neu aus dem November 2026.</p><a class="musiclink" href="https://OliviaRodrigo.lnk.to/takemehome" target="_blank" rel="noopener noreferrer">♫ Weihnachtssong anhören</a><p class="small">Der Song öffnet sich auf einer offiziellen Musikplattform. Er startet nicht automatisch.</p></div><div class="box"><h2 style="margin:0 0 8px;font-size:22px;font-family:Georgia,serif">💌 Ein bisschen Adventsfreude weitergeben</h2><p>Du möchtest jemandem auch einen schönen Advent wünschen? Dann teile einfach diese Grußkarte.</p><button id="share" class="full">💚 Adventsgruß per WhatsApp teilen</button><button id="copy" class="secondary full">📋 Grußlink kopieren</button></div><footer>Ein kleiner Adventsgruß für dich. Hab eine schöne Zeit! ✨</footer>
-</main><script>(()=>{'use strict';const $=id=>document.getElementById(id);const url='https://buerotuerk.github.io/Spiel-Fehlersuche/adventsgruss-fuer-alle.html';const msg='🕯️ Ich wünsche dir und deinen Lieben einen wunderschönen 1. Advent! 🎄✨\nHier ist ein kleiner Adventsgruß für dich:\n'+url;$('light').onclick=()=>{$('c1').classList.add('lit');$('light').textContent='🕯️ Die erste Kerze brennt';$('light').disabled=true;$('candleMsg').hidden=false};$('share').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(msg)};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copy').textContent='✓ Kopiert – jetzt teilen'}catch(e){prompt('Adventsgruß kopieren:',msg)}}})();</script></body></html>
+<div class="box" id="musicBox" hidden><h2 style="margin:0 0 9px;font-size:25px;font-family:Georgia,serif">🎶 Ein bisschen Weihnachtsmusik?</h2><p>Wenn du magst, spielt hier direkt eine kleine Adventsmelodie.</p><button id="music" class="full">▶ Musik anhören</button><p class="small">Freiwillig · Eigene instrumentale Melodie · Kein externer Dienst</p></div><div class="box"><h2 style="margin:0 0 8px;font-size:22px;font-family:Georgia,serif">💌 Ein bisschen Adventsfreude weitergeben</h2><p>Du möchtest jemandem auch einen schönen Advent wünschen? Dann teile einfach diese Grußkarte.</p><button id="share" class="full">💚 Adventsgruß per WhatsApp teilen</button><button id="copy" class="secondary full">📋 Grußlink kopieren</button></div><footer>Ein kleiner Adventsgruß für dich. Hab eine schöne Zeit! ✨</footer>
+</main><script>(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const url='https://buerotuerk.github.io/Spiel-Fehlersuche/adventsgruss-fuer-alle.html';
+const msg='🕯️ Ich wünsche dir und deinen Lieben einen wunderschönen 1. Advent! 🎄✨\nHier ist ein kleiner Adventsgruß für dich:\n'+url;
+let context=null,master=null,timer=null,playing=false,scheduled=[];
+const semitones={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function frequency(note){const m=/^([A-G])([#b]?)([3-6])$/.exec(note);if(!m)return 0;const semi=semitones[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,((Number(m[3])+1)*12+semi-69)/12)}
+function voice(note,at,duration,kind='bell',volume=.1){
+const freq=frequency(note);if(!freq||!context)return;
+const osc=context.createOscillator(),gain=context.createGain();
+osc.type=kind==='bell'?'sine':'triangle';osc.frequency.setValueAtTime(freq,at);
+gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(volume,at+.018);
+gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+duration+.01);
+scheduled.push(osc);
+if(kind==='bell'){const o2=context.createOscillator(),g2=context.createGain();o2.type='sine';o2.frequency.setValueAtTime(freq*2.01,at);g2.gain.setValueAtTime(.0001,at);g2.gain.exponentialRampToValueAtTime(volume*.14,at+.01);g2.gain.exponentialRampToValueAtTime(.0001,at+duration*.65);o2.connect(g2);g2.connect(master);o2.start(at);o2.stop(at+duration+.01);scheduled.push(o2)}
+}
+// Original, gently festive melody in C major; no recording or third-party copyrighted song.
+const melody=[
+['E5',1],['G5',1],['A5',1],['G5',1],['E5',1.5],['D5',.5],['C5',2],
+['D5',1],['F5',1],['G5',1],['F5',1],['E5',1.5],['D5',.5],['C5',2],
+['G4',1],['C5',1],['E5',1],['G5',1],['A5',1],['G5',1],['E5',2],
+['F5',1],['E5',1],['D5',1],['G5',1],['E5',1],['D5',1],['C5',2]
+];
+const chords=[['C4','E4','G4'],['F3','A3','C4'],['A3','C4','E4'],['G3','B3','D4']];
+function scheduleLoop(){if(!playing||!context)return;const sec=.42,now=context.currentTime+.12;let cursor=0;
+for(const [note,len] of melody){voice(note,now+cursor*sec,Math.min(1.7,len*sec*1.65),'bell',.12);cursor+=len}
+let bar=0;for(let i=0;i<cursor;i+=8){for(const note of chords[bar%chords.length])voice(note,now+i*sec,3.8*sec,'pad',.028);bar++}
+timer=setTimeout(scheduleLoop,(cursor*sec+.23)*1000)
+}
+async function toggleMusic(){if(playing){playing=false;clearTimeout(timer);for(const osc of scheduled){try{osc.stop()}catch(e){}}scheduled=[];if(master&&context){master.gain.cancelScheduledValues(context.currentTime);master.gain.setValueAtTime(.0001,context.currentTime)}$('music').textContent='▶ Musik anhören';return}
+try{const A=window.AudioContext||window.webkitAudioContext;if(!A){$('music').textContent='Musik auf diesem Gerät nicht verfügbar';return}
+if(context){await context.close().catch(()=>{});}
+context=new A();await context.resume();master=context.createGain();master.gain.value=.65;master.connect(context.destination);scheduled=[];playing=true;setTimeout(()=>{if(playing&&context&&context.state==='running')scheduleLoop()},0);$('music').textContent='■ Musik stoppen'
+}catch(e){playing=false;$('music').textContent='Musik konnte nicht gestartet werden'}}
+$('light').onclick=()=>{$('c1').classList.add('lit');$('light').textContent='🕯️ Die erste Kerze brennt';$('light').disabled=true;$('candleMsg').hidden=false;$('musicBox').hidden=false};
+$('music').onclick=toggleMusic;
+$('share').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(msg)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copy').textContent='✓ Kopiert – jetzt teilen'}catch(e){prompt('Adventsgruß kopieren:',msg)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)toggleMusic()})
+})();</script></body></html>
