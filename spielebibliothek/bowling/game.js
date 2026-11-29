@@ -17,7 +17,6 @@ const next = document.getElementById('next');
 const pinSpacing = 62;
 const ballRadius = 25;
 const pinRadius = 14;
-const maxThrows = 5;
 const shots = [];
 let pins, ball, aim, drag, state, elapsed, lastTime, accumulator = 0;
 let sound;
@@ -45,13 +44,8 @@ function restartGame() {
   shots.length = 0;
   total.textContent = '0';
   next.hidden = true;
-  prepareThrow('Bereit für den ersten Wurf.');
-}
-
-function prepareThrow(message) {
   newRack();
-  turn.textContent = (shots.length + 1) + ' / ' + maxThrows;
-  ready(message);
+  ready('Bereit für den ersten Wurf.');
 }
 
 function ready(message) {
@@ -61,6 +55,7 @@ function ready(message) {
   drag = null;
   canvas.classList.remove('dragging');
   state = 'ready';
+  turn.textContent = (shots.length + 1) + ' / 2';
   status.textContent = message;
 }
 
@@ -223,15 +218,14 @@ function finishThrow() {
   ball.removed = true;
   state = 'settled';
   elapsed = 0;
-  const result = count === 10 ? 'Strike! Alle zehn Pins gefallen.' :
-    count ? count + (count === 1 ? ' Pin gefallen.' : ' Pins gefallen.') :
-    ball.gutter ? 'Die Kugel war in der Rinne.' : 'Kein Pin gefallen.';
-  if (shots.length === maxThrows) {
-    status.textContent = result + ' Insgesamt ' + score + ' von 50 Punkten.';
-    next.hidden = false;
-  } else {
-    status.textContent = result;
+  if (shots.length === 1 && score < 10) {
+    const remaining = 10 - score;
+    status.textContent = remaining === 1 ? 'Ein Kegel steht noch.' : remaining + ' Kegel stehen noch.';
+    return;
   }
+  status.textContent = shots[0] === 10 ? 'Strike! Alle zehn im ersten Wurf.' :
+    score === 10 ? 'Spare! Alle zehn in zwei Würfen.' : score + ' von 10 Kegeln abgeräumt.';
+  next.hidden = false;
 }
 
 function pointerPosition(event) {
@@ -326,7 +320,7 @@ function drawPin(pin) {
   ctx.translate(pin.x, pin.y);
   ctx.rotate(drawAngle);
   ctx.translate(0, tilt * 14);
-  ctx.scale(1, scale);
+  ctx.scale(1.12, scale * 1.12);
   ctx.beginPath();
   ctx.moveTo(-9, 9);
   ctx.bezierCurveTo(-17, 5, -16, -10, -12, -19);
@@ -340,17 +334,24 @@ function drawPin(pin) {
   ctx.closePath();
   ctx.clip();
   const porcelain = ctx.createLinearGradient(-16, 0, 16, 0);
-  porcelain.addColorStop(0, '#a9a096');
-  porcelain.addColorStop(.22, '#e9e4d7');
-  porcelain.addColorStop(.43, '#fffdf4');
-  porcelain.addColorStop(.65, '#e9e6dc');
-  porcelain.addColorStop(.85, '#acaaa4');
-  porcelain.addColorStop(1, '#757875');
+  porcelain.addColorStop(0, '#a9a3a0');
+  porcelain.addColorStop(.19, '#f1ebe3');
+  porcelain.addColorStop(.42, '#fffdf8');
+  porcelain.addColorStop(.66, '#f6f1e8');
+  porcelain.addColorStop(.86, '#c2c1bc');
+  porcelain.addColorStop(1, '#807f7f');
   ctx.fillStyle = porcelain;
   ctx.fillRect(-18, -61, 36, 76);
+  const glaze = ctx.createLinearGradient(0, -8, 0, 14);
+  glaze.addColorStop(0, '#5b403000');
+  glaze.addColorStop(.8, '#5b403045');
+  glaze.addColorStop(1, '#5b403089');
+  ctx.fillStyle = glaze;
+  ctx.fillRect(-18, -8, 36, 22);
   const stripe = ctx.createLinearGradient(-9, 0, 9, 0);
   stripe.addColorStop(0, '#80191b');
-  stripe.addColorStop(.47, '#ee5547');
+  stripe.addColorStop(.42, '#fb4e43');
+  stripe.addColorStop(.61, '#d3292f');
   stripe.addColorStop(1, '#8a191f');
   ctx.fillStyle = stripe;
   for (const y of [-42, -34]) {
@@ -362,7 +363,7 @@ function drawPin(pin) {
     ctx.fill();
   }
   ellipse(-5, -48, 2.9, 6, '#fff9', .13);
-  ellipse(-6, -11, 3, 8.1, '#fff5', .18);
+  ellipse(-6, -11, 3.7, 10, '#fffb', .18);
   ctx.restore();
 }
 
@@ -474,10 +475,14 @@ function loop(time) {
     }
   } else {
     accumulator = 0;
-    if (state === 'settled' && shots.length < maxThrows) {
+    if (state === 'settled' && shots.length === 1 && shots[0] < 10) {
       elapsed += dt;
       if (elapsed >= 1.45) {
-        prepareThrow(status.textContent + ' Bereit für Wurf ' + (shots.length + 1) + '.');
+        for (const pin of pins) {
+          if (pin.falling) pin.removed = true;
+          pin.vx = pin.vy = pin.spin = 0;
+        }
+        ready(status.textContent + ' Bereit für Wurf 2.');
       }
     }
   }

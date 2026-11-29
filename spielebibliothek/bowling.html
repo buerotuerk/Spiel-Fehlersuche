@@ -7,9 +7,9 @@
 <title>Türk-Bowling · Spielebibliothek</title>
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Türk-Bowling">
-<meta property="og:description" content="Zielen, Kraft einstellen und in fünf Würfen möglichst viele Pins abräumen.">
+<meta property="og:description" content="Zwei Würfe für zehn Kegel. Beim zweiten Wurf räumst du die übrigen Kegel ab.">
 <link rel="stylesheet" href="bowling/style.css">
-<script defer src="bowling/game.js"></script>
+<script defer src="bowling/game.js?v=2"></script>
 </head>
 <body>
 <header class="top">
@@ -19,23 +19,23 @@
 <main class="game">
   <section class="intro">
     <h1>Türk<br class="desktop"> Bowling<span>.</span></h1>
-    <p>Zieh die Kugel nach unten für mehr Kraft und zur Seite zum Zielen. Lass los, um zu werfen.</p>
+    <p>Zieh die Kugel nach unten für mehr Kraft und zur Seite zum Zielen. Lass los, um zu werfen. Beim zweiten Wurf spielst du auf die übrigen Kegel.</p>
     <details>
       <summary>Tastatur</summary>
       <p><kbd>←</kbd> <kbd>→</kbd> zielen<br><kbd>↑</kbd> <kbd>↓</kbd> Wurfstärke<br><kbd>Leertaste</kbd> werfen</p>
     </details>
   </section>
   <div class="lane">
-    <canvas id="lane" width="540" height="800" tabindex="0" aria-label="Bowlingbahn mit zehn Pins. Ziehe die Kugel nach unten und zur Seite, oder nutze die Pfeiltasten und die Leertaste."></canvas>
+    <canvas id="lane" width="540" height="800" tabindex="0" aria-label="Bowlingbahn mit zehn Kegeln. Ziehe die Kugel nach unten und zur Seite, oder nutze die Pfeiltasten und die Leertaste."></canvas>
   </div>
   <aside class="score" aria-label="Spielstand">
     <div class="score-card">
       <p class="label">Punkte</p>
-      <p class="total"><strong id="total">0</strong><span> / 50</span></p>
+      <p class="total"><strong id="total">0</strong><span> / 10</span></p>
       <div class="rack" id="rack" aria-hidden="true"></div>
     </div>
     <div class="throws">
-      <div><span>Wurf</span><strong id="turn">1 / 5</strong></div>
+      <div><span>Wurf</span><strong id="turn">1 / 2</strong></div>
     </div>
     <div class="next">
       <p id="status" role="status">Bereit für den ersten Wurf.</p>
