@@ -14,6 +14,91 @@
   },
   "games": [
     {
+      "id": "test-enten",
+      "title": "Enten angeln auf der Kirmes",
+      "type": "action",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "topic": "Kirmes · Timing",
+      "url": "testwerkstatt/?spiel=enten",
+      "estimatedMinutes": 1,
+      "status": "unbespielt",
+      "ready": false,
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "wartet auf Testerbewertung"
+    },
+    {
+      "id": "test-pakete",
+      "title": "Paket-Chaos",
+      "type": "action",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "topic": "Förderband · Sortieren · Reaktion",
+      "url": "testwerkstatt/?spiel=pakete",
+      "estimatedMinutes": 1,
+      "status": "unbespielt",
+      "ready": false,
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "wartet auf Testerbewertung"
+    },
+    {
+      "id": "test-pinguin",
+      "title": "Der Pinguin auf der Eisscholle",
+      "type": "action",
+      "category": "geschicklichkeit",
+      "categories": [
+        "geschicklichkeit"
+      ],
+      "topic": "Eisschollen · Springen · Timing",
+      "url": "testwerkstatt/?spiel=pinguin",
+      "estimatedMinutes": 1,
+      "status": "unbespielt",
+      "ready": false,
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "wartet auf Testerbewertung"
+    },
+    {
+      "id": "test-kugelbahn",
+      "title": "Kugelbahn-Werkstatt",
+      "type": "raetsel",
+      "category": "quiz",
+      "categories": [
+        "quiz"
+      ],
+      "topic": "Kugelbahn · Schienen drehen",
+      "url": "testwerkstatt/?spiel=kugelbahn",
+      "estimatedMinutes": 3,
+      "status": "unbespielt",
+      "ready": false,
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "wartet auf Testerbewertung"
+    },
+    {
+      "id": "test-torte",
+      "title": "Der Fall der verschwundenen Torte",
+      "type": "raetsel",
+      "category": "quiz",
+      "categories": [
+        "quiz"
+      ],
+      "topic": "Detektivspiel · Räume und Spuren",
+      "url": "testwerkstatt/?spiel=torte",
+      "estimatedMinutes": 3,
+      "status": "unbespielt",
+      "ready": false,
+      "publicationState": "entwurf",
+      "playedHistory": [],
+      "reviewStatus": "wartet auf Testerbewertung"
+    },
+    {
       "id": "ac-bowling",
       "title": "Türk-Bowling – Wurfstärke & Richtung",
       "category": "geschicklichkeit",
