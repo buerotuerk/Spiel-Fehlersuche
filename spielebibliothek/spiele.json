@@ -1049,8 +1049,9 @@
       "url": "autorennen-45.html",
       "publicationState": "entwurf",
       "playedHistory": [],
-      "reviewStatus": "neu – wartet auf Testerbewertung",
-      "editorialNote": "45 Sekunden, 3 Fahrspuren, 3 Leben, Münzen sammeln und Hindernissen ausweichen. Handy-Pfeiltasten oder Tastatur. Nur Test."
+      "reviewStatus": "überarbeitet – wartet auf Testerbewertung",
+      "editorialNote": "Grafikstand 2: detailliertere Autos mit Fensterreflexen, Schatten, Asphalttextur und Baustellenkegeln. Große Links-/Rechts-Steuerung. Braucht noch Test auf Samsung und iPad.",
+      "visualVersion": 2
     },
     {
       "id": "ra-detektiv-3",
@@ -1095,7 +1096,7 @@
       "topic": "Bowling · Ziehen · Kraft und Richtung",
       "url": "bowling.html",
       "estimatedMinutes": 3,
-      "editorialNote": "Mobile Bowling-Testversion: 5 Würfe auf je 10 Kegel. Kugel rückwärts ziehen für Kraft und seitlich für Richtung; noch vereinfachte Physik, Bewertung durch Tester ausstehend.",
+      "editorialNote": "Grafikstand 2: realistischere kegelförmige Pins, Holzbahn, Pins kippen animiert und können andere Pins mitreißen. Zugsteuerung bleibt. Keine volle 3D-Physik.",
       "type": "action",
       "categories": [
         "geschicklichkeit"
@@ -1104,7 +1105,8 @@
       "ready": false,
       "publicationState": "entwurf",
       "playedHistory": [],
-      "reviewStatus": "neu – wartet auf Testerbewertung"
+      "reviewStatus": "überarbeitet – wartet auf Testerbewertung",
+      "visualVersion": 2
     },
     {
       "id": "ac-heisser-draht",
@@ -1113,7 +1115,7 @@
       "topic": "Heißer Draht · ruhige Hand · Parcours",
       "url": "heisser-draht.html",
       "estimatedMinutes": 2,
-      "editorialNote": "Ring per Finger durch Drahtparcours ziehen, Berührungen ergeben akustische Warnung und Fehlerpunkte; 60 Sekunden, 5 Fehler; Bewertung durch Tester ausstehend.",
+      "editorialNote": "Grafikstand 2: Metallring, Kupferdraht auf Holzuntergrund, Griff unterhalb des Rings und steuernder Finger mit Abstand zur Strecke. Kontakt, Ton und Vibration prüfen.",
       "type": "action",
       "categories": [
         "geschicklichkeit"
@@ -1122,7 +1124,8 @@
       "ready": false,
       "publicationState": "entwurf",
       "playedHistory": [],
-      "reviewStatus": "neu – wartet auf Testerbewertung"
+      "reviewStatus": "überarbeitet – wartet auf Testerbewertung",
+      "visualVersion": 2
     }
   ],
   "categories": [
