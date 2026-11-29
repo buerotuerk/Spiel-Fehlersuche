@@ -16,6 +16,7 @@ button:focus-visible,canvas:focus-visible,summary:focus-visible,a:focus-visible{
 h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.6rem,5.1vw,5rem);line-height:.91;letter-spacing:-.072em;margin:0 0 1.5rem}
 h1 span{color:var(--gold)}
 .intro p,.next p{color:var(--muted);font-size:1rem;line-height:1.55;margin:0;max-width:23ch}
+.intro .format{margin-top:.65rem;color:var(--gold)}
 details{margin-top:1.7rem;font-size:.875rem;color:var(--gold)}
 summary{cursor:pointer;width:max-content}
 details p{margin-top:.75rem!important;font-size:.9rem!important}
@@ -36,7 +37,7 @@ canvas.dragging{cursor:grabbing}
 .rack i{width:7px;height:7px;border-radius:50%;background:#ebe5d4}
 .rack i.down{background:#725938}
 .next{margin-top:.8rem}
-.next button{margin-top:.65rem;border:0;border-radius:6px;background:var(--gold);color:#231b11;font-weight:750;padding:.62rem .85rem}
+.next button{min-height:44px;touch-action:manipulation;margin-top:.65rem;border:0;border-radius:6px;background:var(--gold);color:#231b11;font-weight:750;padding:.62rem .85rem}
 .next button:hover{background:#ffdaaa}
 @media(max-width:1000px) and (min-width:741px){.lane{width:min(44vw,max(190px,calc((100dvh - 130px) * .675)))}}
 @media(max-width:740px){
@@ -44,12 +45,14 @@ canvas.dragging{cursor:grabbing}
  .game{display:flex;flex-direction:column;align-items:stretch;max-width:510px;padding:.65rem .85rem .75rem;gap:.5rem}
  .intro{display:contents}.desktop{display:none}h1{order:0;font-size:1.6rem;margin:0;letter-spacing:-.035em}
  .intro>p{max-width:none;font-size:.91rem;order:1}
+ .intro .format{margin-top:0}
  .lane{order:3;align-self:center;width:min(100%, max(190px,calc((100dvh - 218px) * .675)))}
  .score{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem;margin:0;order:2}
  .score-card,.throws{padding:.38rem .55rem;margin:0;display:flex;align-items:center;gap:.48rem;border-radius:7px}
  .label,.throws div{font-size:.83rem}.total{margin:0;white-space:nowrap;font-size:.8rem}.total strong{font-size:1.25rem}
+ .throws{flex-wrap:wrap}
  .rack{display:none}.throws div{gap:.25rem}.throws div+div{border-left:1px solid var(--border);padding-left:.42rem}
- .next{margin:0;display:flex;align-items:center;gap:.52rem;min-height:2.25rem;width:100%}.next p{font-size:.83rem;max-width:none;line-height:1.25}.next button{margin:0;font-size:.8rem;padding:.32rem .5rem}
+ .next{margin:0;display:flex;align-items:center;gap:.52rem;min-height:2.25rem;width:100%}.next p{font-size:.83rem;max-width:none;line-height:1.25}.next button{margin:0;font-size:.85rem;padding:.35rem .6rem;flex-shrink:0}
  details{order:4;margin:.25rem 0}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

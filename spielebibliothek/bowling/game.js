@@ -11,13 +11,17 @@ backdrop.src = 'bowling/bahn.webp';
 const total = document.getElementById('total');
 const rack = document.getElementById('rack');
 const turn = document.getElementById('turn');
+const round = document.getElementById('round');
+const roundPins = document.getElementById('round-pins');
 const status = document.getElementById('status');
 const next = document.getElementById('next');
 
 const pinSpacing = 62;
 const ballRadius = 25;
 const pinRadius = 14;
-const shots = [];
+const roundCount = 3;
+const pinsPerRound = 10;
+let roundNumber, throwsTaken, roundScore, partyScore;
 let pins, ball, aim, drag, state, elapsed, lastTime, accumulator = 0;
 let sound;
 let lastImpact = 0;
@@ -41,8 +45,16 @@ function newRack() {
 }
 
 function restartGame() {
-  shots.length = 0;
+  roundNumber = 1;
+  partyScore = 0;
   total.textContent = '0';
+  startRound();
+}
+
+function startRound() {
+  throwsTaken = roundScore = 0;
+  round.textContent = roundNumber + ' / ' + roundCount;
+  roundPins.textContent = '0 / ' + pinsPerRound;
   next.hidden = true;
   newRack();
   ready('Bereit für den ersten Wurf.');
@@ -55,7 +67,7 @@ function ready(message) {
   drag = null;
   canvas.classList.remove('dragging');
   state = 'ready';
-  turn.textContent = (shots.length + 1) + ' / 2';
+  turn.textContent = (throwsTaken + 1) + ' / 2';
   status.textContent = message;
 }
 
@@ -210,21 +222,31 @@ function physics(dt) {
 
 function finishThrow() {
   const hits = pins.filter(pin => pin.falling && !pin.removed);
-  const count = hits.length;
-  shots.push(count);
-  const score = shots.reduce((sum, value) => sum + value, 0);
-  total.textContent = score;
+  throwsTaken++;
+  roundScore += hits.length;
+  partyScore += hits.length;
+  total.textContent = partyScore;
+  roundPins.textContent = roundScore + ' / ' + pinsPerRound;
   for (const pin of hits) pin.dot.classList.add('down');
   ball.removed = true;
-  state = 'settled';
-  elapsed = 0;
-  if (shots.length === 1 && score < 10) {
-    const remaining = 10 - score;
+
+  if (throwsTaken === 1 && roundScore < pinsPerRound) {
+    state = 'between-throws';
+    elapsed = 0;
+    const remaining = pinsPerRound - roundScore;
     status.textContent = remaining === 1 ? 'Ein Kegel steht noch.' : remaining + ' Kegel stehen noch.';
     return;
   }
-  status.textContent = shots[0] === 10 ? 'Strike! Alle zehn im ersten Wurf.' :
-    score === 10 ? 'Spare! Alle zehn in zwei Würfen.' : score + ' von 10 Kegeln abgeräumt.';
+
+  const result = roundScore === pinsPerRound
+    ? (throwsTaken === 1 ? 'Strike! Alle zehn im ersten Wurf.' : 'Spare! Alle zehn in zwei Würfen.')
+    : roundScore + ' von ' + pinsPerRound + ' Kegeln abgeräumt.';
+  const gameOver = roundNumber === roundCount;
+  state = gameOver ? 'game-end' : 'round-end';
+  status.textContent = gameOver
+    ? result + ' Endstand · ' + partyScore + ' von ' + roundCount * pinsPerRound + ' Punkten.'
+    : result;
+  next.textContent = gameOver ? 'Neue Partie' : 'Nächster Durchgang';
   next.hidden = false;
 }
 
@@ -285,7 +307,12 @@ canvas.addEventListener('keydown', event => {
 });
 document.getElementById('reset').addEventListener('click', restartGame);
 next.addEventListener('click', () => {
-  restartGame();
+  if (state === 'round-end') {
+    roundNumber++;
+    startRound();
+  } else if (state === 'game-end') {
+    restartGame();
+  }
   canvas.focus({preventScroll: true});
 });
 
@@ -475,7 +502,7 @@ function loop(time) {
     }
   } else {
     accumulator = 0;
-    if (state === 'settled' && shots.length === 1 && shots[0] < 10) {
+    if (state === 'between-throws') {
       elapsed += dt;
       if (elapsed >= 1.45) {
         for (const pin of pins) {

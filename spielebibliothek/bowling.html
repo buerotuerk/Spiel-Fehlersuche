@@ -7,9 +7,9 @@
 <title>Türk-Bowling · Spielebibliothek</title>
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Türk-Bowling">
-<meta property="og:description" content="Zwei Würfe für zehn Kegel. Beim zweiten Wurf räumst du die übrigen Kegel ab.">
-<link rel="stylesheet" href="bowling/style.css">
-<script defer src="bowling/game.js?v=2"></script>
+<meta property="og:description" content="Drei Durchgänge, bis zu zwei Würfe pro Durchgang. Wie viele von 30 Kegeln räumst du ab?">
+<link rel="stylesheet" href="bowling/style.css?v=3">
+<script defer src="bowling/game.js?v=3"></script>
 </head>
 <body>
 <header class="top">
@@ -20,6 +20,7 @@
   <section class="intro">
     <h1>Türk<br class="desktop"> Bowling<span>.</span></h1>
     <p>Zieh die Kugel nach unten für mehr Kraft und zur Seite zum Zielen. Lass los, um zu werfen. Beim zweiten Wurf spielst du auf die übrigen Kegel.</p>
+    <p class="format">Drei Durchgänge. Jeder umgeworfene Kegel zählt einen Punkt.</p>
     <details>
       <summary>Tastatur</summary>
       <p><kbd>←</kbd> <kbd>→</kbd> zielen<br><kbd>↑</kbd> <kbd>↓</kbd> Wurfstärke<br><kbd>Leertaste</kbd> werfen</p>
@@ -30,16 +31,18 @@
   </div>
   <aside class="score" aria-label="Spielstand">
     <div class="score-card">
-      <p class="label">Punkte</p>
-      <p class="total"><strong id="total">0</strong><span> / 10</span></p>
+      <p class="label">Gesamtpunkte</p>
+      <p class="total"><strong id="total">0</strong><span> / 30</span></p>
       <div class="rack" id="rack" aria-hidden="true"></div>
     </div>
     <div class="throws">
+      <div><span>Durchgang</span><strong id="round">1 / 3</strong></div>
       <div><span>Wurf</span><strong id="turn">1 / 2</strong></div>
+      <div><span>Kegel</span><strong id="round-pins">0 / 10</strong></div>
     </div>
     <div class="next">
       <p id="status" role="status">Bereit für den ersten Wurf.</p>
-      <button id="next" type="button" hidden>Neue Runde</button>
+      <button id="next" type="button" hidden>Nächster Durchgang</button>
     </div>
   </aside>
 </main>
