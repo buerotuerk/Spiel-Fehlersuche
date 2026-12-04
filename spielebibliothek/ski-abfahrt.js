@@ -431,6 +431,7 @@
     $('resultScore').textContent = score + ' Punkte';
     $('participate').hidden = false;
     $('participateText').textContent = 'Die Punkte bleiben in dieser Testrunde auf deinem Gerät.';
+    field.dispatchEvent(new CustomEvent('ski:ended', {detail: {score}}));
   }
 
   for (const [id, direction] of [['left', -1], ['right', 1]]) {
