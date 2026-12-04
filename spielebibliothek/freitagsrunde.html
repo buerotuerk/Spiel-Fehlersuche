@@ -35,7 +35,7 @@ main.quiz-active>.ski-stage, body:not(.playing) #stop {display:none!important}
 #quiz-options label:has(input:checked){background:#e0f0ec;border-color:#08797b}
 #quiz-options input{width:20px;height:20px;flex-shrink:0;accent-color:#08797b}
 button:focus-visible,input:focus-visible{outline:3px solid #064b52;outline-offset:3px}
-</style></head><body><header><div style="display:flex;align-items:center;gap:12px;justify-content:center"><img src="../logo-tuerk.svg" alt="Michael Türk Firmenlogo" style="width:108px;max-width:28vw;background:white;border-radius:8px;padding:4px"><div><h1>⛷️ Die Ski-Challenge</h1><p>Türk-Freitagsrunde</p></div></div></header><main><div class="card ski-stage"><p class="quiz-intro">Spiel 1 von 2 · Danach folgt Kundendienst-Knigge</p><p><b>60 Sekunden Abfahrt:</b> Folge der kurvigen Piste, fahr um Bäume und Felsen herum und überfahre die goldenen Sterne. Nach drei Zusammenstößen endet die Runde.</p><div class="metrics"><span id="score">⭐ 0 Punkte</span><span id="lives">❤️❤️❤️</span><span id="time">⏱ 60 s</span><span id="section">Hochalpin</span></div><div class="settings"><label for="tempo"><b>Tempo</b></label><select id="tempo"><option value="normal">Normal</option><option value="sport">Sport</option></select></div><div class="game snowfield" id="field"><canvas id="canvas" aria-label="Alpine Skiabfahrt"></canvas><div class="cover" id="cover"><div class="coverbox"><h2 id="coverTitle">Bereit für die Piste?</h2><p id="coverText">Halte Links oder Rechts gedrückt und nimm die Sterne auf deiner Linie mit.</p><button id="start">▶ Abfahrt starten</button><button type="button" id="ski-next" hidden>Weiter zum Kundendienst-Knigge</button></div></div></div><div class="row steer" style="margin-top:12px"><button id="left" aria-label="Nach links steuern">◀ Links</button><button id="right" aria-label="Nach rechts steuern">Rechts ▶</button></div><div class="row" style="margin-top:10px"><button id="stop" class="stop">■ Spiel beenden</button></div><p class="tip">Links und rechts mit den Steuertasten oder den Pfeiltasten auf der Tastatur.</p></div><section class="card ski-stage" id="participate" hidden>
+</style></head><body><header><div style="display:flex;align-items:center;gap:12px;justify-content:center"><img src="../logo-tuerk.svg" alt="Michael Türk Firmenlogo" style="width:108px;max-width:28vw;background:white;border-radius:8px;padding:4px"><div><h1>⛷️ Die Ski-Challenge</h1><p>Türk-Freitagsrunde</p></div></div></header><main><div class="card ski-stage"><p class="quiz-intro">Spiel 1 von 2 · Danach folgt Kundendienst-Knigge</p><p><b>60 Sekunden Abfahrt:</b> Folge der kurvigen Piste, fahr um Bäume und Felsen herum und überfahre die goldenen Sterne. Nach drei Zusammenstößen endet die Runde.</p><div class="metrics"><span id="score">⭐ 0 Punkte</span><span id="lives">❤️❤️❤️</span><span id="time">⏱ 60 s</span><span id="section">Hochalpin</span></div><div class="settings"><label for="tempo"><b>Tempo</b></label><select id="tempo"><option value="normal">Normal</option><option value="sport">Sport</option></select></div><div class="game snowfield" id="field"><canvas id="canvas" aria-label="Alpine Skiabfahrt"></canvas><div class="cover" id="cover"><div class="coverbox"><h2 id="coverTitle">Bereit für die Piste?</h2><p id="coverText">Halte Links oder Rechts gedrückt und nimm die Sterne auf deiner Linie mit.</p><div class="row"><button id="start">Abfahrt starten</button><button type="button" id="ski-next" hidden>Weiter zum Kundendienst-Knigge</button></div></div></div></div><div class="row steer" style="margin-top:12px"><button id="left" aria-label="Nach links steuern">◀ Links</button><button id="right" aria-label="Nach rechts steuern">Rechts ▶</button></div><div class="row" style="margin-top:10px"><button id="stop" class="stop">■ Spiel beenden</button></div><p class="tip">Links und rechts mit den Steuertasten oder den Pfeiltasten auf der Tastatur.</p></div><section class="card ski-stage" id="participate" hidden>
   <h2>Dein Ski-Ergebnis</h2><p class="result" id="resultScore">–</p><p id="participateText" hidden></p>
 </section>
 <section class="card" id="quiz" hidden>
@@ -51,10 +51,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #064b52;outline-offse
     <h3 id="final-title" tabindex="-1">Deine Ergebnisse</h3>
     <p id="final-ski"></p>
     <p id="final-quiz"></p>
-    <button id="restart-round" type="button">Noch einmal spielen</button>
+    <div class="row">
+      <button id="restart-quiz" type="button">Quiz wiederholen</button>
+      <button id="restart-round" type="button" class="light">Ganze Runde neu starten</button>
+    </div>
   </section>
 </section>
 </main>
 <script src="ski-abfahrt.js?v=freitagsrunde1" defer></script>
-<script src="freitagsrunde.js" defer></script>
+<script src="freitagsrunde.js?v=2" defer></script>
 </body></html>

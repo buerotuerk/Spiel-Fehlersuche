@@ -20,12 +20,16 @@ const quizData = fetch('spiele.json').then(response => {
 
 document.getElementById('field').addEventListener('ski:ended', event => {
   skiScore = event.detail.score;
-  document.getElementById('start').hidden = true;
   continueButton.hidden = false;
   continueButton.focus({preventScroll: true});
 });
 
+document.getElementById('start').addEventListener('click', () => {
+  continueButton.hidden = true;
+});
+
 continueButton.addEventListener('click', async () => {
+  continueButton.disabled = true;
   questions = await quizData;
   quiz.hidden = false;
   quiz.closest('main').classList.add('quiz-active');
@@ -82,5 +86,13 @@ form.addEventListener('submit', event => {
   document.getElementById('final-quiz').textContent =
     'Kundendienst-Knigge · ' + correct + ' von ' + questions.length + ' richtig';
   document.getElementById('final-title').focus();
+});
+document.getElementById('restart-quiz').addEventListener('click', () => {
+  index = 0;
+  correct = 0;
+  document.getElementById('final-result').hidden = true;
+  form.hidden = false;
+  renderQuestion();
+  question.focus();
 });
 document.getElementById('restart-round').addEventListener('click', () => location.reload());
