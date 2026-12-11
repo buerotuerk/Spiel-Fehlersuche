@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11191f">
+  <title>Türk-Probefahrt – Freitagsrunde</title>
+  <meta name="description" content="60 Sekunden Winterfahrt: Geschenke sammeln, Hindernissen ausweichen und danach sieben Wissensfragen beantworten.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Türk-Probefahrt – Freitagsrunde">
+  <meta property="og:description" content="60 Sekunden Winterfahrt: Geschenke sammeln, Hindernissen ausweichen und danach sieben Wissensfragen beantworten.">
+  <meta property="og:url" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/tuerk-probefahrt/">
+  <meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/tuerk-probefahrt/vorschau.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Blick aus dem Türk-Kundendienstwagen auf eine winterliche Straße mit einem Geschenkpaket.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="windschutzscheibe.webp">
+  <link rel="stylesheet" href="stil.css?v=4">
+  <script defer src="probefahrt.js?v=5"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img class="brand" src="../../logo-tuerk.svg" alt="Michael Türk" width="260" height="94">
+      <div>
+        <h1>Türk-Probefahrt</h1>
+        <p>Sammle in 60 Sekunden Geschenke. Danach kommen sieben Fragen.</p>
+      </div>
+    </header>
+    <section id="drive" aria-label="Probefahrt">
+      <div class="hud" aria-label="Spielstand">
+        <span><small>Zeit</small><strong id="time">60 s</strong></span>
+        <span><small>Punkte</small><strong id="points">0</strong></span>
+        <span><small>Fahrfehler</small><strong id="hits">0 / 3</strong></span>
+      </div>
+      <div class="scene">
+        <canvas id="road" width="960" height="640" aria-label="Blick aus der Windschutzscheibe des Türk-Transporters"></canvas>
+        <div class="cover" id="cover">
+          <div class="dialog">
+            <h2 id="drive-title">Bereit zur Probefahrt?</h2>
+            <p id="drive-status" role="status">Lenke an Radfahrern und Ästen vorbei. Fahr über ein Geschenk, um 10 Punkte zu sammeln.</p>
+            <div class="actions">
+              <button id="start" type="button" class="primary" disabled>Probefahrt starten</button>
+              <button id="to-quiz" type="button" class="primary" hidden>Weiter zum Wissenscheck</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="steering">
+        <label for="steering">Lenkung</label>
+        <input id="steering" type="range" min="-100" max="100" step="1" value="22" disabled>
+        <div class="steering-labels" aria-hidden="true"><span>Links</span><span>Mitte</span><span>Rechts</span></div>
+      </div>
+      <div class="steering speed">
+        <div class="speed-label"><label for="speed">Tempo</label><output id="speed-output" for="speed">50 km/h</output></div>
+        <input id="speed" type="range" min="25" max="85" step="5" value="50" disabled>
+      </div>
+      <p class="help" id="pickup" role="status">Am Computer kannst du auch mit den Pfeiltasten lenken.</p>
+    </section>
+    <section class="quiz" id="quiz" aria-labelledby="quiz-title" hidden>
+      <h2 id="quiz-title" tabindex="-1">Wissenscheck</h2>
+      <p id="quiz-progress"></p>
+      <form id="quiz-form">
+        <h3 id="question" tabindex="-1"></h3>
+        <div id="options" role="group" aria-labelledby="question"></div>
+        <button id="submit" class="primary" type="submit" disabled>Nächste Frage</button>
+      </form>
+      <section id="summary" tabindex="-1" hidden>
+        <h3>Dein Ergebnis</h3>
+        <p id="drive-score"></p>
+        <p id="quiz-score"></p>
+        <details class="solutions">
+          <summary>Denkfragen nachlesen</summary>
+          <p>Eine Kilowattstunde ist eine Energiemenge. Ein Gerät mit 2 kW Leistung verbraucht in einer halben Stunde 1 kWh.</p>
+          <p>Von 14:48 Uhr bis 15:00 Uhr sind es 12 Minuten, danach noch 23 Minuten bis 15:23 Uhr. Zusammen sind das 35 Minuten.</p>
+        </details>
+        <div class="actions">
+          <button id="quiz-retry" type="button">Quiz wiederholen</button>
+          <button id="restart" class="primary" type="button">Ganze Runde neu starten</button>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

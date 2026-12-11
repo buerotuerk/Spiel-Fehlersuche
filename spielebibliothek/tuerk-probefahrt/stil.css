@@ -1,0 +1,48 @@
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#10171e;color:#eef6f5;--muted:#c0d0d5;--line:#3a525c;--panel:#1b2b35;--accent:#f6cb84}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 68% 0,#29404c,#10171e 60%)}
+main{width:min(100% - 24px,880px);margin:clamp(12px,4vw,36px) auto;padding-bottom:18px}
+h1,h2,h3,p{margin:0}h1{font:650 clamp(2rem,6vw,4rem)/1.07 Georgia,serif}header p,.help{color:var(--muted);margin:6px 0 12px}
+header{display:flex;align-items:center;gap:clamp(10px,2.4vw,20px);margin-bottom:10px}
+header p{margin-bottom:0}
+.brand{display:block;width:clamp(82px,18vw,146px);height:auto;flex:none;padding:5px;border-radius:6px;background:#fff}
+.speed-label{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.speed output{color:var(--accent);font-weight:750}
+.speed input::-webkit-slider-thumb{background:#386b68}
+.speed input::-moz-range-thumb{background:#386b68}
+h2{font-size:clamp(1.15rem,4vw,1.65rem)}h3{font-size:clamp(1.12rem,3vw,1.45rem)}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;text-align:center;font-variant-numeric:tabular-nums}
+.hud span{display:grid;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:4px 5px}
+.hud small{font-size:.875rem;color:var(--muted)}.hud strong{font-size:1.04rem}
+.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#1a2934}
+canvas{display:block;width:100%;height:auto;max-height:56dvh;object-fit:contain}
+.cover{position:absolute;inset:0;display:grid;place-items:center;padding:8px;background:#111b23a0}
+.dialog{width:min(100%,400px);background:#15232bea;border:1px solid #6b8286;border-radius:12px;padding:clamp(8px,2.4vw,18px);text-align:center}
+.dialog p{margin:3px 0 8px;color:#d9e7ea}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.steering{display:grid;gap:3px;margin-top:8px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.steering label{font-weight:750}
+.steering input{appearance:none;width:100%;height:44px;margin:0;background:transparent;touch-action:none;cursor:ew-resize}
+.steering input::-webkit-slider-runnable-track{height:9px;border-radius:999px;background:#53727d}
+.steering input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-12px;border:3px solid #fff3d4;border-radius:50%;background:#c38738}
+.steering input::-moz-range-track{height:9px;border-radius:999px;background:#53727d}
+.steering input::-moz-range-thumb{width:28px;height:28px;border:3px solid #fff3d4;border-radius:50%;background:#c38738}
+.steering input:disabled{opacity:.55;cursor:default}
+.steering-labels{display:flex;justify-content:space-between;font-size:.875rem;line-height:1;color:var(--muted);padding:0 2px 3px}
+button{min-height:48px;border:1px solid #67838b;border-radius:8px;background:#294653;color:#fff4db;font:700 1rem/1.25 system-ui,sans-serif;padding:8px 13px;cursor:pointer;touch-action:manipulation}
+button.primary{color:#211810;background:var(--accent);border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #a6e8f4;outline-offset:3px}
+.help{margin-top:8px;font-size:.95rem;min-height:1.5em}
+.quiz{max-width:620px;border:1px solid var(--line);background:var(--panel);margin:17px auto 0;padding:clamp(12px,3vw,23px);border-radius:13px}
+#quiz-progress{margin:4px 0 11px;color:var(--muted)}
+#options{display:grid;gap:8px;margin:12px 0}
+#options label{display:flex;gap:9px;min-height:48px;align-items:center;padding:8px 10px;border:1px solid #58737d;border-radius:8px;cursor:pointer}
+#options label:has(input:checked){background:#345257;border-color:#a9dfca}
+#options input{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent)}
+#summary p{margin-top:6px}#summary .actions{justify-content:start;margin-top:12px}
+@media(max-width:480px){header h1{font-size:clamp(1.48rem,6vw,2rem)}header p{font-size:.875rem;line-height:1.28}.steering{gap:0;padding:4px 10px}.help{font-size:.875rem}}
+@media(max-height:520px) and (orientation:landscape){main{margin-top:5px}.help{margin-bottom:0}canvas{max-height:49dvh}}
+
+.solutions{margin-top:10px;color:var(--muted)}
+.solutions summary{cursor:pointer;padding:7px 0;color:var(--accent);font-weight:650}
