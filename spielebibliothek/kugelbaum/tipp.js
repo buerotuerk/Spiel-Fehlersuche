@@ -3,7 +3,7 @@
 const form = document.getElementById('guess-form');
 const input = document.getElementById('guess');
 const feedback = document.getElementById('feedback');
-const recipient = 'Info@tuerk-sarstedt.de';
+const whatsappNumber = '491724074098';
 
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -15,8 +15,7 @@ form.addEventListener('submit', event => {
   }
   const message = 'Mein Tipp fürs Türk-Bonusspiel: Am Tannenbaum hängen '+
     new Intl.NumberFormat('de-DE').format(amount)+' Weihnachtskugeln.';
-  const subject = 'Mein Tipp fürs Türk-Bonusspiel';
-  feedback.textContent = 'Tippe in deiner E-Mail-App auf „Senden“. Falls sich keine App öffnet, kannst du deinen Tipp an '+recipient+' mailen.';
-  window.location.href = 'mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+  feedback.textContent = 'Tippe in WhatsApp auf „Senden“, um deinen Tipp abzuschicken.';
+  window.location.href = 'https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(message);
 });
 input.addEventListener('input',()=>input.setCustomValidity(''));
