@@ -18,6 +18,7 @@ async function build() {
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.13;
   renderer.domElement.tabIndex=0;
+  renderer.domElement.hidden=true;
   renderer.domElement.setAttribute('aria-label','Drehbarer Weihnachtsbaum. Pfeiltasten ändern die Blickrichtung.');
   view.append(renderer.domElement);
   const scene=new THREE.Scene();
@@ -40,6 +41,13 @@ async function build() {
   generator.dispose();
 
   const camera=new THREE.PerspectiveCamera(36,1,.025*scale,22*scale);
+  const target=new THREE.Vector3(0,displayHeight*.50,0);
+  const side=new THREE.Vector3(.21,0,1).normalize();
+  function positionFromSide() {
+    camera.position.copy(target).addScaledVector(side,frameDistance());
+    camera.lookAt(target);
+  }
+  positionFromSide();
   const controls=new OrbitControls(camera,renderer.domElement);
   controls.enablePan=false;
   controls.minDistance=1.45*scale;
@@ -48,8 +56,8 @@ async function build() {
   controls.maxPolarAngle=Math.PI-.045;
   controls.rotateSpeed=.64;
   controls.zoomSpeed=.8;
-  const target=new THREE.Vector3(0,displayHeight*.50,0);
   controls.target.copy(target);
+  controls.update();
 
   const foliage=await new THREE.TextureLoader().loadAsync('tannenzweig.webp');
   foliage.colorSpace=THREE.SRGBColorSpace;
@@ -146,9 +154,8 @@ async function build() {
     return scale*Math.max(3.47,1.35/(2*half*Math.max(.2,aspect))+.48);
   }
   function front() {
-    const vector=new THREE.Vector3(.21,.045,1).normalize().multiplyScalar(frameDistance());
     controls.target.copy(target);
-    camera.position.copy(target).add(vector);
+    positionFromSide();
     controls.update();
     render();
   }
@@ -157,12 +164,11 @@ async function build() {
     controls.update();
     render();
   }
-  function resize() {
+  function sizeRenderer() {
     const width=Math.max(1,view.clientWidth),height=Math.max(1,view.clientHeight);
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
     renderer.setSize(width,height,false);
-    render();
   }
   controls.addEventListener('change',render);
   $('top').addEventListener('click',()=>angleView(1));
@@ -180,9 +186,11 @@ async function build() {
     controls.update();
     render();
   });
-  resize();
+  sizeRenderer();
   front();
-  new ResizeObserver(resize).observe(view);
+  renderer.domElement.hidden=false;
+  new ResizeObserver(()=>{sizeRenderer();render();}).observe(view);
+  window.addEventListener('pageshow',event=>{if(event.persisted)front();});
   $('view-controls').hidden=false;
   status.hidden=true;
 }
@@ -190,7 +198,7 @@ async function build() {
 build().catch(async()=>{
   view.querySelector('canvas')?.remove();
   try {
-    const {showCanvasTree}=await import('./baum-canvas.mjs');
+    const {showCanvasTree}=await import('./baum-canvas.mjs?v=2');
     await showCanvasTree(view);
   } catch {
     status.textContent='Der drehbare Baum konnte nicht geladen werden. Lade die Seite einmal neu.';

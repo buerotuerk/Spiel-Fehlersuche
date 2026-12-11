@@ -61,7 +61,7 @@ export async function showCanvasTree(view) {
 
   const camera=new PerspectiveCamera(36,1,.025,22);
   const target=new Vector3(0,treeHeight*.5,0);
-  const orbit=new Spherical(3.47,Math.PI/2-.045,.21);
+  const orbit=new Spherical();
   const sprites=colors.map(sprite);
   const needles=boughs().map(branchCorners);
   const balls=ornaments().map(({x,y,z,size,tint})=>({position:new Vector3(x,y,z),size,tint}));
@@ -135,7 +135,7 @@ export async function showCanvasTree(view) {
   }
   function front() {
     orbit.theta=.21;
-    orbit.phi=Math.PI/2-.045;
+    orbit.phi=Math.PI/2;
     orbit.radius=Math.max(3.47,1.35/(2*Math.tan(Math.PI/10)*Math.max(.2,camera.aspect))+.48);
     refresh();
   }
@@ -186,6 +186,7 @@ export async function showCanvasTree(view) {
   measure();
   front();
   new ResizeObserver(()=>{measure();refresh();}).observe(view);
+  window.addEventListener('pageshow',event=>{if(event.persisted)front();});
   $('view-controls').hidden=false;
   $('load-status').hidden=true;
 }
