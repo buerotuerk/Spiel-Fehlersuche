@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17271f">
+  <title>Wie viele Kugeln hängen am Baum? · Türk-Bonusspiel</title>
+  <meta name="description" content="Dreh den vier Meter hohen Weihnachtsbaum auf dem Marktplatz und schick deinen Tipp per WhatsApp. Auswertung am Sonntag um 17 Uhr.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Türk-Bonusspiel · Wie viele Kugeln hängen am Baum?">
+  <meta property="og:description" content="Dreh den vier Meter hohen Weihnachtsbaum auf dem Marktplatz und schick deinen Tipp per WhatsApp. Auswertung am Sonntag um 17 Uhr.">
+  <meta property="og:url" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/kugelbaum/">
+  <meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/kugelbaum/vorschau.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Geschmückter Weihnachtsbaum auf einem verschneiten Weihnachtsmarkt.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="stil.css?v=3">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="baum.mjs?v=3"></script>
+  <script defer src="tipp.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../../logo-tuerk.svg" alt="Michael Türk" width="260" height="94">
+      <div>
+        <p>Türk-Bonusspiel</p>
+        <h1>Wie viele Kugeln hängen am Baum?</h1>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="view-panel" aria-label="Weihnachtsbaum in 3D">
+        <div class="view" id="view">
+          <p id="load-status" role="status">Der 3D-Baum wird geladen …</p>
+        </div>
+        <div class="view-controls" id="view-controls" hidden>
+          <button type="button" id="top">Von oben</button>
+          <button type="button" id="bottom">Von unten</button>
+          <button type="button" id="front">Startansicht</button>
+        </div>
+        <p class="view-help"><strong>Zieh am Baum, um ihn zu drehen.</strong> Mit zwei Fingern oder dem Mausrad kannst du zoomen.</p>
+      </section>
+      <section class="guess" aria-labelledby="guess-title">
+        <h2 id="guess-title">Dein Tipp</h2>
+        <p>Schau dir den Baum von allen Seiten an. Gewertet werden alle Kugeln am Baum, auch die zwischen den Zweigen.</p>
+        <dl class="size">
+          <div><dt>Baumhöhe</dt><dd>4,00 m</dd></div>
+          <div><dt>Durchmesser unten</dt><dd>ca. 2,40 m</dd></div>
+        </dl>
+        <form id="guess-form">
+          <label for="guess">Geschätzte Anzahl</label>
+          <input type="text" name="guess" id="guess" pattern="[0-9]{1,6}" inputmode="numeric" maxlength="6" placeholder="Kugelzahl" required>
+          <button type="submit" class="send">Tipp per WhatsApp schicken</button>
+          <p class="feedback" id="feedback" role="status"></p>
+        </form>
+        <div class="game-note">
+          <p>Wer am nächsten dran ist, kann <strong>eine Kleinigkeit gewinnen</strong>.</p>
+          <p>Auswertung am <strong>Sonntag, 13. Dezember, um 17 Uhr</strong>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

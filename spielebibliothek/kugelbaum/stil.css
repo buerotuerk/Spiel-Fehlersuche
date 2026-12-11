@@ -1,0 +1,33 @@
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#14231d;color:#fff4de;--muted:#ced9cc;--gold:#ffdb91;--border:#60756055;--panel:#21372b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 68% 0,#294936,#14231d 65%)}
+main{width:min(100% - 28px,1200px);margin:clamp(16px,4vw,36px) auto 28px}
+header{display:flex;align-items:center;gap:clamp(10px,2.4vw,20px);margin:0 0 16px}
+header img{display:block;width:clamp(75px,16vw,132px);height:auto;padding:5px;border-radius:6px;background:#fff;flex:none}
+header p{margin:0 0 4px;color:var(--gold);font-size:.875rem;font-weight:750}
+h1,h2{font-family:Georgia,serif;line-height:1.04;margin:0}h1{font-size:clamp(1.7rem,5vw,3.8rem)}h2{font-size:clamp(1.6rem,3vw,2.15rem)}
+.layout{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(12px,2.5vw,22px);align-items:start}
+.view-panel,.guess{background:var(--panel);border:1px solid var(--border);border-radius:14px;min-width:0}
+.view-panel{overflow:hidden;padding:7px}.view{height:clamp(340px,74dvh,720px);position:relative;overflow:hidden;border-radius:9px;background:#253446 url("weihnachtsmarkt.webp") center 58%/cover no-repeat}
+.view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.view canvas:active{cursor:grabbing}
+#load-status{position:absolute;inset:auto 10px 12px;text-align:center;padding:8px;margin:0;border-radius:8px;background:#17271fe5}
+.view-controls{display:flex;gap:6px;margin-top:8px}.view-controls button{flex:1}
+button,input{font:inherit;min-height:44px;border-radius:8px}
+button{color:#fff3dc;background:#2e4838;border:1px solid #769080;padding:7px 10px;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--gold)}
+.view-help{color:var(--muted);font-size:.875rem;text-align:center;margin:8px 4px 3px}
+.view-help strong{color:#fff3dc}.guess{padding:clamp(13px,3vw,22px)}.guess p{color:var(--muted);margin:10px 0}
+.size{display:grid;grid-template-columns:1fr 1.15fr;gap:6px;margin:14px 0}
+.size div{background:#12261e;border-radius:8px;padding:8px}
+dt{color:var(--muted);font-size:.875rem}dd{color:var(--gold);font-weight:750;margin:0;font-size:1.1rem}
+form{display:grid;gap:7px}label{font-weight:700}
+input{width:100%;color:#fff5e3;border:1px solid #769080;background:#182a22;padding:8px 10px}
+.send{background:var(--gold);color:#182a20;border-color:var(--gold)}
+.send:hover{background:#ffe5a7}
+:focus-visible{outline:3px solid #b5e1bc;outline-offset:3px}
+.guess .feedback:empty{display:none}
+.game-note{border-top:1px solid var(--border);margin-top:13px;padding-top:7px}
+.guess .game-note p{margin:5px 0}
+.game-note strong{color:var(--gold)}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.view{height:clamp(330px,64dvh,530px)}}
+@media(max-width:395px){.view-controls button{font-size:.9rem;padding-inline:4px}}
