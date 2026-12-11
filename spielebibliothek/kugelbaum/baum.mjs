@@ -187,6 +187,12 @@ async function build() {
   status.hidden=true;
 }
 
-build().catch(()=>{
-  status.textContent='Der 3D-Baum konnte nicht geladen werden. Öffne den Link in einem aktuellen Browser mit 3D-Unterstützung.';
+build().catch(async()=>{
+  view.querySelector('canvas')?.remove();
+  try {
+    const {showCanvasTree}=await import('./baum-canvas.mjs');
+    await showCanvasTree(view);
+  } catch {
+    status.textContent='Der drehbare Baum konnte nicht geladen werden. Lade die Seite einmal neu.';
+  }
 });
