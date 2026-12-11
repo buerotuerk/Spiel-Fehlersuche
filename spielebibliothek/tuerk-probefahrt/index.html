@@ -2,24 +2,25 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#11191f">
-  <title>Türk-Probefahrt – Freitagsrunde</title>
+  <title>Türk-Probefahrt – Neue Grafik</title>
   <meta name="description" content="60 Sekunden Winterfahrt: Geschenke sammeln, Hindernissen ausweichen und danach sieben Wissensfragen beantworten.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:title" content="Türk-Probefahrt – Freitagsrunde">
+  <meta property="og:title" content="Türk-Probefahrt – Neue Grafik">
   <meta property="og:description" content="60 Sekunden Winterfahrt: Geschenke sammeln, Hindernissen ausweichen und danach sieben Wissensfragen beantworten.">
-  <meta property="og:url" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/tuerk-probefahrt/">
-  <meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/tuerk-probefahrt/vorschau.jpg">
+  <meta property="og:url" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/tuerk-probefahrt/?grafik=neu">
+  <meta property="og:image" content="https://buerotuerk.github.io/Spiel-Fehlersuche/spielebibliothek/tuerk-probefahrt/vorschau-neue-grafik.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Blick aus dem Türk-Kundendienstwagen auf eine winterliche Straße mit einem Geschenkpaket.">
+  <meta property="og:image:alt" content="Blick aus dem Türk-Kundendienstwagen auf eine verschneite Dorfstraße.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" as="image" href="windschutzscheibe.webp">
-  <link rel="stylesheet" href="stil.css?v=4">
-  <script defer src="probefahrt.js?v=5"></script>
+  <meta name="description" content="60 Sekunden Winterfahrt: Geschenke sammeln, Hindernissen ausweichen und danach sieben Wissensfragen beantworten.">
+  <link rel="preload" as="image" href="armaturenbrett-feierabend.webp">
+  <link rel="stylesheet" href="stil.css?v=6">
+  <script defer src="probefahrt.js?v=9"></script>
 </head>
 <body>
   <main>
@@ -41,7 +42,7 @@
         <div class="cover" id="cover">
           <div class="dialog">
             <h2 id="drive-title">Bereit zur Probefahrt?</h2>
-            <p id="drive-status" role="status">Lenke an Radfahrern und Ästen vorbei. Fahr über ein Geschenk, um 10 Punkte zu sammeln.</p>
+            <p id="drive-status" role="status">Fahre vom Feld durch den Wald ins Dorf. Weiche Radfahrern und Ästen aus. Jedes Geschenk bringt 10 Punkte.</p>
             <div class="actions">
               <button id="start" type="button" class="primary" disabled>Probefahrt starten</button>
               <button id="to-quiz" type="button" class="primary" hidden>Weiter zum Wissenscheck</button>
@@ -49,6 +50,7 @@
           </div>
         </div>
       </div>
+      <div class="driving-controls">
       <div class="steering">
         <label for="steering">Lenkung</label>
         <input id="steering" type="range" min="-100" max="100" step="1" value="22" disabled>
@@ -57,6 +59,7 @@
       <div class="steering speed">
         <div class="speed-label"><label for="speed">Tempo</label><output id="speed-output" for="speed">50 km/h</output></div>
         <input id="speed" type="range" min="25" max="85" step="5" value="50" disabled>
+      </div>
       </div>
       <p class="help" id="pickup" role="status">Am Computer kannst du auch mit den Pfeiltasten lenken.</p>
     </section>

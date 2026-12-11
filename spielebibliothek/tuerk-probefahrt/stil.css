@@ -46,3 +46,26 @@ button:disabled{opacity:.55;cursor:default}
 
 .solutions{margin-top:10px;color:var(--muted)}
 .solutions summary{cursor:pointer;padding:7px 0;color:var(--accent);font-weight:650}
+
+.driving-controls{display:grid;grid-template-columns:1fr;gap:8px}
+@media (max-width:650px), (pointer:coarse){
+  main:has(#drive.is-driving){display:flex;flex-direction:column;height:100dvh;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 0 max(6px,env(safe-area-inset-bottom))}
+  main:has(#drive.is-driving) header{margin-bottom:5px}
+  main:has(#drive.is-driving) header h1{font-size:clamp(1.35rem,5vw,2.1rem)}
+  main:has(#drive.is-driving) header p{display:none}
+  main:has(#drive.is-driving) .brand{width:80px}
+  #drive.is-driving{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+  .is-driving .scene canvas{height:100%;max-height:none;object-fit:contain}
+  .is-driving .driving-controls{margin-top:32px}
+  .is-driving .steering{margin-top:0;padding:4px 8px 3px}
+  .is-driving .steering input{height:48px}
+  .is-driving .help{margin:4px 0 0;min-height:1.45em;text-align:center}
+}
+@media (max-width:650px) and (orientation:portrait){
+  .is-driving .driving-controls{gap:6px}
+}
+@media (max-height:460px) and (orientation:landscape){
+  .is-driving .driving-controls{margin-top:22px}
+  .is-driving .steering-labels{display:none}
+  main:has(#drive.is-driving) .brand{width:64px}
+}

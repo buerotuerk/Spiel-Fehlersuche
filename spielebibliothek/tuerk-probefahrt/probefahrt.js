@@ -4,6 +4,10 @@ const $ = id => document.getElementById(id);
 const canvas = $('road');
 const ctx = canvas.getContext('2d');
 const road = new Image();
+const cockpit = new Image();
+const backdrop = new Image();
+const tree = new Image();
+const house = new Image();
 const cyclist = new Image();
 const branch = new Image();
 const gift = new Image();
@@ -46,10 +50,25 @@ const course = Array.from({length:segmentCount},(_,section)=>
   }))
 ).flat();
 const assets = {cyclist,branch,gift};
-const heights = {cyclist:128,branch:49,gift:65};
+const heights = {cyclist:128,branch:80,gift:65};
 const widths = {cyclist:55,branch:78,gift:63};
 const horizon = 253;
 const viewDepth = 250;
+const focusDistance = 11;
+const visibleDistance = 250;
+const landmarks = [];
+for (let at=35,index=0; at<maxSpeed/3.6*duration+visibleDistance; at+=19,index++) {
+  const section=at%580;
+  if (section<120 && index%3!==0) continue;
+  const inVillage=section>=285 && section<490;
+  const kind=inVillage && index%3!==1?'house':'tree';
+  const side=index%2===0?1:-1;
+  const offset=(kind==='house'?670:545)+(index%5)*29;
+  landmarks.push({at,side,offset,kind,variant:index%4});
+  if (!inVillage && section>=105 && index%4!==0) {
+    landmarks.push({at:at+6,side:-side,offset:510+(index%6)*33,kind:'tree',variant:(index+2)%4});
+  }
+}
 
 
 let driver = 0;
@@ -81,23 +100,26 @@ window.addEventListener('keydown',event=>{
 });
 
 function roadSection(depth,position) {
-  const distance=7*(1/depth-1);
-  const ahead=Math.min(98,distance);
-  const origin=470-24*depth;
-  const center=Math.max(100,Math.min(860,origin+(34+routeCenter(position+ahead)-driver)*depth));
+  const distance=focusDistance*(1/depth-1);
+  const center=480+(routeCenter(position+Math.max(0,distance))-driver)*depth;
   return {
-    y:horizon+viewDepth*depth, distance, origin, center,
-    left:center*(1-(380*depth)/origin),
-    right:center+(960-center)*(404*depth)/(960-origin)
+    y:horizon+viewDepth*depth, distance, center,
+    left:center-282*depth, right:center+282*depth
   };
 }
 function project(distance,position) {
-  return roadSection(7/(7+distance),position);
+  return roadSection(focusDistance/(focusDistance+distance),position);
 }
 function windshield() {
   ctx.beginPath();
-  ctx.moveTo(15,251);
-  ctx.lineTo(943,251);
+  ctx.moveTo(11,236);
+  ctx.lineTo(6,72);
+  ctx.lineTo(20,21);
+  ctx.lineTo(47,9);
+  ctx.lineTo(912,9);
+  ctx.lineTo(940,23);
+  ctx.lineTo(955,59);
+  ctx.lineTo(954,251);
   ctx.lineTo(903,425);
   ctx.lineTo(879,500);
   ctx.lineTo(863,512);
@@ -119,24 +141,47 @@ function ribbon(far,near,edge,width,color) {
   ctx.closePath();
   ctx.fill();
 }
+function roadOutline(sections) {
+  ctx.beginPath();
+  ctx.moveTo(sections[0].left,sections[0].y);
+  for (const point of sections) ctx.lineTo(point.left,point.y);
+  for (const point of [...sections].reverse()) ctx.lineTo(point.right,point.y);
+  ctx.closePath();
+}
 function paintLandscape(position) {
-  const sourceX=road.naturalWidth/960;
-  const sourceY=road.naturalHeight/640;
+  const heading=routeCenter(position+30)-routeCenter(position);
+  const pan=Math.max(-48,Math.min(48,-.22*heading-.075*driver));
+  ctx.drawImage(backdrop,-52+pan,-2,1064,607);
+  const asphaltX=road.naturalWidth/960;
+  const asphaltY=road.naturalHeight/640;
+  const snowX=backdrop.naturalWidth;
+  const snowY=backdrop.naturalHeight;
   const sections=[];
-  // Reproject the existing photograph through the glass. The cockpit is painted once per frame.
-  for (let y=horizon+3;y<horizon+viewDepth;y+=4) {
+  ctx.save();
+  for (let y=horizon+1;y<horizon+viewDepth+14;y+=4) {
     const depth=(y-horizon)/viewDepth;
     const section=roadSection(depth,position);
     sections.push(section);
-    const {distance,origin,center,left,right}=section;
-    ctx.drawImage(road,0,y*sourceY,origin*sourceX,4*sourceY,0,y,center,4);
-    ctx.drawImage(road,origin*sourceX,y*sourceY,(960-origin)*sourceX,4*sourceY,center,y,960-center,4);
-    // Asphalt comes from a clear patch of the photograph and flows toward the van.
-    const textureY=471+18*Math.cos((distance+position)*.65);
-    ctx.drawImage(road,501*sourceX,textureY*sourceY,224*sourceX,2*sourceY,left,y,right-left,4);
-    ctx.fillStyle='rgba(179,197,208,'+(.3*(1-depth)).toFixed(3)+')';
-    ctx.fillRect(left,y,right-left,4);
+    if (depth<.17) continue;
+    const phase=section.distance+position;
+    const snowLine=snowY*(.84+.07*Math.cos(phase*.2));
+    ctx.globalAlpha=Math.min(.57,(depth-.17)*1.25);
+    ctx.drawImage(backdrop,.12*snowX,snowLine,.76*snowX,7,0,y,960,4.3);
   }
+  ctx.restore();
+  ctx.save();
+  roadOutline(sections);
+  ctx.clip();
+  ctx.fillStyle='#758087';
+  ctx.fillRect(0,horizon,960,viewDepth+16);
+  for (const {y,distance,left,right} of sections) {
+    const depth=(y-horizon)/viewDepth;
+    const textureY=470+19*Math.cos((distance+position)*.48);
+    ctx.drawImage(road,501*asphaltX,textureY*asphaltY,224*asphaltX,5*asphaltY,left-10,y,right-left+20,4.3);
+    ctx.fillStyle='rgba(195,215,226,'+(.34*Math.max(0,1-depth)).toFixed(3)+')';
+    ctx.fillRect(left-10,y,right-left+20,4.3);
+  }
+  ctx.restore();
   ctx.fillStyle='#e7e8e0b0';
   for (const edge of ['left','right']) {
     ctx.beginPath();
@@ -152,20 +197,66 @@ function paintLandscape(position) {
     const near=project(Math.max(0,distance),position);
     ribbon(far,near,'center',3.6,'#e8e9df');
   }
-  // Leitpfosten grow and move outward as they pass the van.
-  const posts=position%20;
-  for (let distance=100-posts;distance>=0;distance-=20) {
-    const point=project(distance,position);
-    const scale=(point.y-horizon)/viewDepth;
-    for (const [edge,direction] of [['left',-1],['right',1]]) {
-      const x=point[edge]+direction*24*scale;
-      ctx.fillStyle='#dedfd8';
-      ctx.fillRect(x-4*scale,point.y-38*scale,8*scale,38*scale);
-      ctx.fillStyle='#2d3433';
-      ctx.fillRect(x-4*scale,point.y-33*scale,8*scale,11*scale);
-      ctx.fillStyle='#f0eee3';
-      ctx.fillRect(x-scale,point.y-30*scale,2*scale,4*scale);
+}
+
+function drawScenery(item,position) {
+  const distance=item.at-position;
+  const point=project(distance,position);
+  const depth=(point.y-horizon)/viewDepth;
+  const x=point.center+item.side*item.offset*depth;
+  const asset=item.kind==='tree'?tree:house;
+  const height=(item.kind==='tree'?500+item.variant*45:335+item.variant*14)*depth;
+  const width=height*asset.naturalWidth/asset.naturalHeight;
+  if (x+width/2<0 || x-width/2>960) return;
+  ctx.save();
+  ctx.globalAlpha=Math.min(1,(visibleDistance-distance)/50);
+  ctx.fillStyle='#455a6920';
+  ctx.beginPath();
+  ctx.ellipse(x,point.y,width*.44,Math.max(1,width*.09),0,0,Math.PI*2);
+  ctx.fill();
+  if (item.side<0) {
+    ctx.translate(x,point.y-height);
+    ctx.scale(-1,1);
+    ctx.drawImage(asset,-width/2,0,width,height);
+  } else {
+    ctx.drawImage(asset,x-width/2,point.y-height,width,height);
+  }
+  ctx.restore();
+}
+
+function drawPost(item,position) {
+  const point=project(item.at-position,position);
+  const scale=(point.y-horizon)/viewDepth;
+  for (const [edge,direction] of [['left',-1],['right',1]]) {
+    const x=point[edge]+direction*24*scale;
+    ctx.fillStyle='#dedfd8';
+    ctx.fillRect(x-4*scale,point.y-38*scale,8*scale,38*scale);
+    ctx.fillStyle='#2d3433';
+    ctx.fillRect(x-4*scale,point.y-33*scale,8*scale,11*scale);
+    ctx.fillStyle='#f0eee3';
+    ctx.fillRect(x-scale,point.y-30*scale,2*scale,4*scale);
+  }
+}
+
+function drawFence(item,position) {
+  const close=project(Math.max(-2,item.at-position),position);
+  const far=project(item.at-position+6,position);
+  const closeScale=(close.y-horizon)/viewDepth;
+  const farScale=(far.y-horizon)/viewDepth;
+  ctx.fillStyle='#695b49';
+  for (const side of [-1,1]) {
+    const nearX=close.center+side*415*closeScale;
+    const farX=far.center+side*415*farScale;
+    for (const height of [20,36]) {
+      ctx.beginPath();
+      ctx.moveTo(nearX,close.y-height*closeScale);
+      ctx.lineTo(farX,far.y-height*farScale);
+      ctx.lineTo(farX,far.y-(height-5)*farScale);
+      ctx.lineTo(nearX,close.y-(height-5)*closeScale);
+      ctx.closePath();
+      ctx.fill();
     }
+    ctx.fillRect(nearX-3*closeScale,close.y-42*closeScale,6*closeScale,42*closeScale);
   }
 }
 
@@ -175,28 +266,44 @@ function obstacleOffset(obstacle) {
 function obstaclePosition(obstacle) {
   return routeCenter(obstacle.at)+obstacleOffset(obstacle);
 }
+function drawObstacle(obstacle,position) {
+  const point=project(obstacle.at-position,position);
+  const depth=(point.y-horizon)/viewDepth;
+  const x=point.center+obstacleOffset(obstacle)*depth;
+  const asset=assets[obstacle.kind];
+  const size=heights[obstacle.kind]*depth;
+  const ratio=asset.naturalWidth/asset.naturalHeight;
+  const width=size*(obstacle.kind==='branch'?Math.min(2.5,ratio):ratio);
+  ctx.fillStyle='#1f2c3060';
+  ctx.beginPath();
+  ctx.ellipse(x,point.y-2,width*.44,Math.max(1,size*.08),0,0,Math.PI*2);
+  ctx.fill();
+  ctx.drawImage(asset,x-width/2,point.y-size,width,size);
+}
 function draw(position) {
   ctx.clearRect(0,0,960,640);
-  if (!road.complete || !road.naturalWidth) return;
-  ctx.drawImage(road,0,0,960,640);
+  if (!cockpit.complete || !cockpit.naturalWidth) return;
+  ctx.drawImage(cockpit,0,0,960,640);
   ctx.save();
   windshield();
   paintLandscape(position);
-  for (const obstacle of course.slice(processed).reverse()) {
-    const distance=obstacle.at-position;
-    if (distance<0 || distance>85) continue;
-    const point=project(distance,position);
-    const depth=(point.y-horizon)/viewDepth;
-    const x=point.center+obstacleOffset(obstacle)*depth;
-    const asset=assets[obstacle.kind];
-    const size=heights[obstacle.kind]*depth;
-    const width=size*asset.naturalWidth/asset.naturalHeight;
-    if (!asset.complete || !Number.isFinite(width) || width<=0) continue;
-    ctx.fillStyle='#1f2c3060';
-    ctx.beginPath();
-    ctx.ellipse(x,point.y-2,width*.44,Math.max(1,size*.08),0,0,Math.PI*2);
-    ctx.fill();
-    ctx.drawImage(asset,x-width/2,point.y-size,width,size);
+  const firstPost=Math.ceil((position-3)/20)*20;
+  const posts=Array.from({length:6},(_,index)=>({at:firstPost+index*20,kind:'post'}));
+  const firstFence=Math.ceil((position-6)/6)*6;
+  const fences=Array.from({length:18},(_,index)=>({at:firstFence+index*6,kind:'fence'}))
+    .filter(({at})=>at%580>=285 && at%580<484);
+  const objects=[
+    ...landmarks.filter(item=>item.at>=position-3 && item.at<position+visibleDistance),
+    ...course.slice(processed).filter(item=>item.at>=position && item.at<position+95),
+    ...posts,
+    ...fences
+  ];
+  objects.sort((a,b)=>b.at-a.at);
+  for (const item of objects) {
+    if (item.kind==='post') drawPost(item,position);
+    else if (item.kind==='fence') drawFence(item,position);
+    else if (item.kind==='tree' || item.kind==='house') drawScenery(item,position);
+    else drawObstacle(item,position);
   }
   ctx.restore();
   if (running) {
@@ -208,13 +315,6 @@ function draw(position) {
     ctx.closePath();
     ctx.fill();
   }
-  ctx.fillStyle = '#e2e8e5';
-  ctx.fillRect(706,569,159,35);
-  ctx.fillStyle = '#1e4c50';
-  ctx.font = '800 18px system-ui';
-  ctx.fillText('TÜRK',715,592);
-  ctx.font = '600 11px system-ui';
-  ctx.fillText('KUNDENDIENST',769,591);
   if (elapsed-pickupAt<1) {
     ctx.save();
     ctx.textAlign='center';
@@ -288,6 +388,7 @@ function frame(timestamp) {
     return;
   }
   running=false;
+  $('drive').classList.remove('is-driving');
   steering.disabled=throttle.disabled=true;
   $('drive-title').textContent = hits===3?'Fahrt beendet':'Minute geschafft!';
   $('drive-status').textContent = resultText();
@@ -309,6 +410,7 @@ start.addEventListener('click',()=>{
   $('pickup').textContent='';
   stats();
   running=true;
+  $('drive').classList.add('is-driving');
   steering.disabled=throttle.disabled=false;
   next.hidden=true;
   $('cover').hidden=true;
@@ -379,8 +481,12 @@ function loadImage(image, path) {
 }
 Promise.all([
   loadImage(road,'windschutzscheibe.webp'),
+  loadImage(cockpit,'armaturenbrett-feierabend.webp'),
+  loadImage(backdrop,'winterlandschaft-foto.webp'),
+  loadImage(tree,'fichte.webp'),
+  loadImage(house,'fachwerkhaus.webp'),
   loadImage(cyclist,'radfahrer.webp'),
-  loadImage(branch,'ast.webp'),
+  loadImage(branch,'ast-deutlich.webp'),
   loadImage(gift,'geschenk.webp')
 ]).then(()=>{
   draw(0);
