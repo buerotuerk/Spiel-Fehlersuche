@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-18",
   "description": "Kategorisierter Türk-Spielvorrat mit getrenntem Veröffentlichungsstatus und dokumentierter Spielhistorie. Keine Teilnehmer- oder Gewinnerdaten.",
   "lastPublished": "2026-11-27",
   "defaults": {
@@ -13,6 +13,22 @@
     "oneAttemptPerPersonPerGame": true
   },
   "games": [
+    {
+      "id": "fehlersuche-nachtschicht",
+      "title": "Nachtschicht – finde die zehn Unterschiede",
+      "type": "fehlersuche",
+      "category": "fehlersuche",
+      "categories": [
+        "fehlersuche"
+      ],
+      "topic": "Fotorealistische Werkstatt bei Nacht · zehn Bildunterschiede",
+      "url": "https://nachtschicht-zehn-unterschiede.workspace-vo-8210.chatgpt.site/",
+      "estimatedMinutes": 3,
+      "status": "unbespielt",
+      "ready": true,
+      "publicationState": "bereit",
+      "playedHistory": []
+    },
     {
       "id": "test-enten",
       "title": "Enten angeln auf der Kirmes",
